@@ -12,7 +12,7 @@ Patches: CUSA01740 01.02, eboot.bin sha256 6e72330e9092e5164049b865e5568f2d45090
 Patches: CUSA01740; 7 writes from ['Bug Fix - Texture Corruption Fix', 'Skip Any Video With X Button', 'Bug Fix - Startup Black Screen', 'Engine Floor - 25 FPS', 'Frame Rate Patch - 240 FPS']
 Engine frame rate: 60 FPS, live up to 240
 Glyphs: keyboard, on copies in /home/zongzi/.local/share/spartanport/out/glyphs; game files untouched
-Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-195327
+Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-200721
 CPU: missing MOVBE, F16C, BMI1, LZCNT
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_UI.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_UI.WAD
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_PERM.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_PERM.WAD
@@ -45,10 +45,9 @@ GPU: draw preparation workers: 4 (+1 scanner, 8 hardware threads)
 Object motion: off (enable in menu or SPARTAN_OBJECT_MOTION=1)
 GPU [Render.Vulkan] <Warning> buffer.cpp:484 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 Overlay: menu ready (Insert or R3+L2)
-Pipeline startup: on demand, no bulk warm-up (108 saved programs)
+Pipeline startup: on demand, no bulk warm-up (536 saved programs)
 GPU: window and Vulkan presenter ready; SDK 0x02000071, 327 HLE symbols
 VideoOut: vblank 240 Hz, frame limit 60 FPS
-Disk shaders: prefetch read 108 programs (2.7 MB) in 4 ms
 Patches: 7 writes, 33 bytes applied, 0 pointers rebased
 Red orbs: live multiplier ready (3 validated gain paths, 0.1x to 100x)
 Cheats: health ready (live toggle, initially disabled unless saved)
@@ -96,9 +95,9 @@ Runtime: system module 0xa4 loaded (host implementation)
 Runtime: guest thread 'LoadUnlocksPrefs' created (stack=65536, prio=700)
 Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
 Runtime: UserService initialized (user 1 logged in)
+Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: mapped direct memory 0x10b0000000, size=2569011200, prot=0x33
 Runtime: direct allocation offset=0x149200000, size=134217728 bytes, type=0
-Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: mapped direct memory 0x1149200000, size=134217728, prot=0x33
 Runtime: guest thread 'eop_thread' created (stack=1048576, prio=700)
 Runtime: SystemService: splash screen hidden
@@ -1376,7 +1375,8 @@ WAD_STATS: WAD R_I_Light            ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_I_Light0           fSize  10185376 bytes   9.7 mb
 Runtime: system module 0xad loaded (host implementation)
 Runtime: guest thread 'TrophyUtil::TrophyUnlock' created (stack=1048576, prio=700)
-Disk shaders: 4 programs, 5 permutations read (0.1 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
+Disk shaders: prefetch read 533 programs (16.1 MB) in 359 ms
+Disk shaders: 4 programs, 5 permutations read (30.8 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
 Runtime: save data 'USERDATA' mounted at /savedata0 (existing)
 Runtime: semaphore id=1, attr=1, initial=0, max=1024
 Runtime: guest thread 'WorkerThread0' created (stack=262144, prio=767)
@@ -1386,8 +1386,11 @@ Runtime: guest thread 'WorkerThread3' created (stack=262144, prio=700)
 Runtime: guest thread 'WorkerThread4' created (stack=262144, prio=700)
 Runtime: pad map: 0 gamepad and 21 keyboard buttons remapped
 Runtime: stick prompts: adaptive mouse
+GPU [Render.Vulkan] <Warning> vk_runtime.cpp:567 CopyColorAndDepth: Unimplemented depth overlap copy
 Runtime: trophies: 35 in trophy00.trp, 0 already unlocked
 Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGCREDITS.XVAG [84070002]
+GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
+GPU [Render] <Warning> liverpool.cpp:932 operator(): Unimplemented IT_SET_PREDICATION
 Runtime: system module 0x8e loaded (host implementation)
 initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
 Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
@@ -1534,9 +1537,9 @@ Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
 initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
 allocate a frame buffer #23 done ... @0x1156e00000
 Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
+GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
 Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
 Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
-GPU [Render] <Warning> liverpool.cpp:932 operator(): Unimplemented IT_SET_PREDICATION
 subtitle = 3293 40 140
 subtitle = 1 322 430
 subtitle = 2 435 537
@@ -1547,10 +1550,7 @@ subtitle = 6 901 988
 subtitle = 7 998 1077
 subtitle = 8 1085 1236
 subtitle = 9 1241 1326
-GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
-GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 29 compiled; pipeline keys 60 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 63 compiled; pipeline keys 80 written, 20 already saved
+Disk shaders: 165 programs, 172 permutations read (41.2 ms GPU thread); 171 used, 0 compiled; pipeline keys 0 written, 95 already saved
 WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
 Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGINT.XVAG [84090003]
@@ -1721,7 +1721,7 @@ WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
 WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 77 compiled; pipeline keys 87 written, 20 already saved
+Disk shaders: 183 programs, 190 permutations read (41.6 ms GPU thread); 189 used, 0 compiled; pipeline keys 0 written, 107 already saved
 WAD_STATS: WAD Pos050               fSize 341946576 bytes 326.1 mb
 WAD_STATS: WAD R_Grunt03            alloc   5242880 bytes   5.0 mb
 WAD_STATS: WAD R_Grunt03            ax8    41943040 bytes  40.0 mb
@@ -1739,21 +1739,21 @@ WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_PosHorse00         fSize  74816432 bytes  71.4 mb
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
-int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
-Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
-Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
 GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1040000000 size=1024 MiB memory_type=5
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD PosSkyBox_050        fSize   5467168 bytes   5.2 mb
+int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
+Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
+Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
 WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD R_SoulCerberus00     fSize   6514928 bytes   6.2 mb
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 297 compiled; pipeline keys 197 written, 20 already saved
+Disk shaders: 399 programs, 423 permutations read (50.1 ms GPU thread); 416 used, 2 compiled; pipeline keys 3 written, 223 already saved
 Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/PSDNINT.XVAG [840e0004]
 Runtime: open(/app0/EXEC/CINEMATICS/PSDNINT.TXT) -> not found
 initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
@@ -1903,23 +1903,29 @@ allocate a frame buffer #23 done ... @0x1156e00000
 Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
 Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
 Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 312 compiled; pipeline keys 205 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 314 compiled; pipeline keys 206 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 344 compiled; pipeline keys 227 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 354 compiled; pipeline keys 232 written, 20 already saved
+Disk shaders: 413 programs, 437 permutations read (50.7 ms GPU thread); 431 used, 2 compiled; pipeline keys 3 written, 231 already saved
+Disk shaders: 415 programs, 439 permutations read (50.8 ms GPU thread); 433 used, 2 compiled; pipeline keys 3 written, 232 already saved
+Disk shaders: 439 programs, 463 permutations read (51.9 ms GPU thread); 462 used, 2 compiled; pipeline keys 3 written, 249 already saved
+Disk shaders: 449 programs, 473 permutations read (52.3 ms GPU thread); 472 used, 2 compiled; pipeline keys 3 written, 254 already saved
+Pipeline binary cache: 254 hits, 3 compiled, 0 rejected, 3 saved, 0 cache errors (restore 0.022 ms, compile 22.120 ms each)
+Pipeline binaries: 6 shared binaries written, 0 already shared
 GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1000000000 size=1024 MiB memory_type=5
 int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
 Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
 Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 372 compiled; pipeline keys 241 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 381 compiled; pipeline keys 250 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 388 compiled; pipeline keys 254 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 411 compiled; pipeline keys 264 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 415 compiled; pipeline keys 266 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 432 compiled; pipeline keys 276 written, 20 already saved
+Disk shaders: 465 programs, 489 permutations read (52.9 ms GPU thread); 488 used, 2 compiled; pipeline keys 3 written, 262 already saved
+Disk shaders: 475 programs, 500 permutations read (53.3 ms GPU thread); 498 used, 2 compiled; pipeline keys 3 written, 269 already saved
+Disk shaders: 483 programs, 510 permutations read (53.7 ms GPU thread); 507 used, 2 compiled; pipeline keys 3 written, 275 already saved
+Disk shaders: 485 programs, 512 permutations read (53.7 ms GPU thread); 509 used, 2 compiled; pipeline keys 3 written, 277 already saved
+Disk shaders: 502 programs, 531 permutations read (54.5 ms GPU thread); 528 used, 3 compiled; pipeline keys 4 written, 286 already saved
+Disk shaders: 518 programs, 549 permutations read (55.2 ms GPU thread); 547 used, 3 compiled; pipeline keys 5 written, 296 already saved
 int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
 Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
 Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 438 compiled; pipeline keys 280 written, 20 already saved
-Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 454 compiled; pipeline keys 289 written, 20 already saved
+Disk shaders: 520 programs, 552 permutations read (55.3 ms GPU thread); 552 used, 26 compiled; pipeline keys 16 written, 300 already saved
+Disk shaders: 520 programs, 552 permutations read (55.3 ms GPU thread); 552 used, 34 compiled; pipeline keys 20 written, 300 already saved
+Disk shaders: 532 programs, 564 permutations read (55.5 ms GPU thread); 564 used, 34 compiled; pipeline keys 20 written, 306 already saved
 Pause menu: Exit to Desktop
+
+— 游戏已退出（代码 0）—
+
