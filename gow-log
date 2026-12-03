@@ -1,4 +1,4 @@
-xmem: using bundled RADV and patched libdrm from /tmp/.mount_spartaHFpdEK/usr/share/spartanport/radv-xmem
+xmem: using bundled RADV and patched libdrm from /tmp/.mount_spartakbnLAn/usr/share/spartanport/radv-xmem
 Game and update combined from /mnt/Tools/Game/Gow3/GOW3 ROM/CUSA01740-patch
 God of War™ III Remastered | entry=0x144060 | image=28,603,640 bytes
 292 imported symbols; 13,642 relocations; 27 required modules
@@ -13,7 +13,7 @@ Patches: CUSA01740 01.02, eboot.bin sha256 6e72330e9092e5164049b865e5568f2d45090
 Patches: CUSA01740; 7 writes from ['Bug Fix - Texture Corruption Fix', 'Skip Any Video With X Button', 'Bug Fix - Startup Black Screen', 'Engine Floor - 25 FPS', 'Frame Rate Patch - 240 FPS']
 Engine frame rate: 60 FPS, live up to 240
 Glyphs: keyboard, on copies in /home/zongzi/.local/share/spartanport/out/glyphs; game files untouched
-Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261204-000615
+Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261204-023600
 CPU: missing MOVBE, F16C, BMI1, LZCNT
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_UI.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_UI.WAD
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_PERM.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_PERM.WAD
@@ -47,13 +47,10 @@ Object motion: off (enable in menu or SPARTAN_OBJECT_MOTION=1)
 GPU profile: on (timestamp period 37.04 ns)
 GPU [Render.Vulkan] <Warning> buffer.cpp:531 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 Overlay: menu ready (Insert or R3+L2)
-GPU [Render] <Warning> vk_pipeline_serialization.cpp:1045 CheckCacheProfile: Pipeline cache isn't compatible with current system: rebuilding it
-GPU [Render] <Warning> cache_storage.cpp:326 Clear: Pipeline cache cleared (1578 files): it is rebuilt for this build
-GPU [Render] <Warning> cache_storage.cpp:326 Clear: Pipeline cache cleared (0 files): it is rebuilt for this build
-Pipeline startup: shader store rebuilt for on-demand reads
-Pipeline startup: on demand, no bulk warm-up (0 saved programs)
+Pipeline startup: on demand, no bulk warm-up (131 saved programs)
 GPU: window and Vulkan presenter ready; SDK 0x02000071, 327 HLE symbols
 VideoOut: vblank 240 Hz, frame limit 60 FPS
+Disk shaders: prefetch read 131 programs (3.1 MB) in 3 ms
 Patches: 7 writes, 33 bytes applied, 0 pointers rebased
 Red orbs: live multiplier ready (3 validated gain paths, 0.1x to 100x)
 Cheats: health ready (live toggle, initially disabled unless saved)
@@ -76,6 +73,8 @@ Engine FPS: live frame rate ready (menu, R3 + L1 + R1 or F9)
 Starting linked module 0 at image offset 0x1b50000; native bindings=134
 Runtime: application heap API registered
 Runtime: direct allocation offset=0x0, size=2952790016 bytes, type=0
+radv/amdgpu: unified memory on the card: 1 ranges written, 0 already there, 0 unmaps left as they were, 0 maps not shown, 0 of them shown when read
+GPU [Common.Memory] <Warning> page_manager.cpp:292 OnMap: userfaultfd cannot track mapping 0x1000000000+0xb0000000; using signal/mprotect for this range: Invalid argument
 Runtime: mapped direct memory 0x1000000000, size=2952790016, prot=0x13
 Module 0 initializer returned 0
 Starting linked module 1 at image offset 0x1c30000; native bindings=134
@@ -100,10 +99,11 @@ Runtime: guest thread 'SaveDataDialogJobThread' created (stack=65536, prio=700)
 Runtime: system module 0xa4 loaded (host implementation)
 Runtime: guest thread 'LoadUnlocksPrefs' created (stack=65536, prio=700)
 Runtime: UserService initialized (user 1 logged in)
-Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
+GPU [Common.Memory] <Warning> page_manager.cpp:292 OnMap: userfaultfd cannot track mapping 0x10b0000000+0x99200000; using signal/mprotect for this range: Invalid argument
 Runtime: mapped direct memory 0x10b0000000, size=2569011200, prot=0x33
 Runtime: direct allocation offset=0x149200000, size=134217728 bytes, type=0
+Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: mapped direct memory 0x1149200000, size=134217728, prot=0x33
 Runtime: guest thread 'eop_thread' created (stack=1048576, prio=700)
 Engine FPS: 60
@@ -1381,279 +1381,51 @@ WAD_STATS: WAD R_I_Light            ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_I_Light0           fSize  10185376 bytes   9.7 mb
 Runtime: system module 0xad loaded (host implementation)
 Runtime: guest thread 'TrophyUtil::TrophyUnlock' created (stack=1048576, prio=700)
-GPU profile: 16.73 ms/frame over 288 frames, 6 labels
-  16.556 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.174 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
-   0.001 ms/frame   0.0/frame  image upload R8G8B8A8Srgb 1920x1080
-   0.001 ms/frame   0.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 672262b76bb7e335 ps 672262b7f40b5c3d
-   0.000 ms/frame   0.0/frame  image upload Bc1RgbaUnormBlock 1920x1080
-   0.000 ms/frame   0.0/frame  image upload Bc4UnormBlock 1920x1080
-Image creates: 5 in 5 s
-  1 x 0x10b9a08000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
-  1 x 0x10ba200000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
-  1 x 0x10ba9f8000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
-  1 x 0x1025600000 1920x1080 Bc4UnormBlock pitch 1920 tile 13 as texture (sampled): nothing cached
-  1 x 0x1025a00000 1920x1080 Bc1RgbaUnormBlock pitch 1920 tile 13 as texture (sampled): nothing cached
-Partial height views: 0 in 5 s
-Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
-Readback byte rule: 0 CPU writes went on without waiting
-Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Disk shaders: 0 programs, 0 permutations read (0.0 ms GPU thread); 0 used, 4 compiled; pipeline keys 2 written, 0 already saved
-Frame stats: 60.2 FPS, worst frame 33.2 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 3.7 ms, workers 2.5 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 4.0 ms, 9 pending draws; 302 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 195.74 us/draw, 3 draws/frame, idle 7.7%; blocked: recorder 0.2%, host copies 0.2% (1/frame), copy threads 0.1%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
-Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.3 ms, compile 0.1 ms; pools retained 1, reused 3
-Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.020 ms, semaphore wait 0.048 ms, max wait 0.007 ms
-Wait profile: buffer.cpp:670; 4 calls, CPU submit 0.000 ms, semaphore wait 0.000 ms, max wait 0.000 ms
-CPU profile: TextureCache::ProcessDownloadImages; 604 calls, total 11.418 ms, max 0.500 ms
-CPU profile: TextureCache::RefreshImage; 5 calls, total 4.123 ms, max 3.130 ms
-CPU profile: BufferCache::ObtainBufferForImage; 5 calls, total 0.870 ms, max 0.832 ms
-CPU profile: BufferCache::ObtainBuffer; 594 calls, total 0.713 ms, max 0.007 ms
-CPU profile: TextureCache::FindImage; 319 calls, total 0.697 ms, max 0.346 ms
-CPU profile: TextureCache::RegisterImage; 5 calls, total 0.067 ms, max 0.039 ms
-CPU profile: TextureCache::ResolveReadbacks; 604 calls, total 0.042 ms, max 0.004 ms
-Frame pacing: median 16.67 ms, stddev 1.89 ms, p99 16.77 ms, 2 frames over 1.5x median
-Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
-GPU profile: 16.66 ms/frame over 300 frames, 2 labels
-  16.478 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.187 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
-Image creates: 0 in 5 s
-Partial height views: 0 in 5 s
-Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
-Readback byte rule: 0 CPU writes went on without waiting
-Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Frame stats: 60.0 FPS, worst frame 16.8 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 95.38 us/draw, 3 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 0.2% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
-Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 1, reused 0
-Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.029 ms, semaphore wait 0.038 ms, max wait 0.000 ms
-CPU profile: TextureCache::ProcessDownloadImages; 602 calls, total 10.878 ms, max 0.060 ms
-CPU profile: BufferCache::ObtainBuffer; 602 calls, total 0.618 ms, max 0.004 ms
-CPU profile: TextureCache::FindImage; 301 calls, total 0.217 ms, max 0.003 ms
-CPU profile: TextureCache::ResolveReadbacks; 602 calls, total 0.034 ms, max 0.000 ms
-Frame pacing: median 16.67 ms, stddev 0.03 ms, p99 16.73 ms, 0 frames over 1.5x median
-Draw preparation: 2026 prepared pipelines used, 22 not (4 workers, 0 scanner rebases)
-Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
-Runtime: save data 'USERDATA' mounted at /savedata0 (existing)
-Runtime: semaphore id=1, attr=1, initial=0, max=1024
-Runtime: guest thread 'WorkerThread0' created (stack=262144, prio=767)
-Runtime: guest thread 'WorkerThread1' created (stack=262144, prio=700)
-Runtime: guest thread 'WorkerThread2' created (stack=262144, prio=700)
-Runtime: guest thread 'WorkerThread3' created (stack=262144, prio=700)
-Runtime: guest thread 'WorkerThread4' created (stack=262144, prio=700)
-Runtime: pad map: 0 gamepad and 21 keyboard buttons remapped
-Runtime: stick prompts: adaptive mouse
-Image creates: 0 in 5 s
-Partial height views: 0 in 5 s
-Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
-Readback byte rule: 0 CPU writes went on without waiting
-Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Stall: 3017.6 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.1 ms, host copies 0.0 ms; 0 compiles 0.0 ms; GC 0.0 ms
-       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
-       GPU thread on CPU 3.7 ms; 1 images registered, 2.4 MB image uploads, 0.0 MB buffer uploads
-       15 draws, 0 dispatches, 6 submissions; GPU thread user 1.5 ms, kernel 0.0 ms, 0 preempted, 23 waits
-       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 18.8, staging 0.0, waiting for host copies 0.0
-       GPU thread page faults 20 (process 365387), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
-Frame stats: 36.6 FPS, worst frame 3017.6 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 16.2 ms, workers 15.7 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 16.6 ms, 14 pending draws; 283 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 96.47 us/draw, 2 draws/frame, idle 38.8%; blocked: recorder 0.0%, host copies 0.1% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
-Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.2 ms, compile 0.3 ms; pools retained 3, reused 10
-Wait profile: vk_presenter.cpp:704; 283 calls, CPU submit 0.017 ms, semaphore wait 0.021 ms, max wait 0.000 ms
-CPU profile: TextureCache::RefreshImage; 1 calls, total 18.823 ms, max 18.823 ms
-CPU profile: TextureCache::ProcessDownloadImages; 576 calls, total 7.571 ms, max 0.048 ms
-CPU profile: BufferCache::ObtainBuffer; 402 calls, total 0.325 ms, max 0.002 ms
-CPU profile: TextureCache::FindImage; 284 calls, total 0.292 ms, max 0.083 ms
-CPU profile: TextureCache::RegisterImage; 1 calls, total 0.043 ms, max 0.043 ms
-CPU profile: TextureCache::ResolveReadbacks; 404 calls, total 0.015 ms, max 0.000 ms
-CPU profile: BufferCache::ObtainBufferForImage; 1 calls, total 0.011 ms, max 0.011 ms
-Frame pacing: median 16.67 ms, stddev 178.07 ms, p99 22.49 ms, 2 frames over 1.5x median
-GPU profile: 16.72 ms/frame over 292 frames, 2 labels
-  16.561 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.161 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
-Runtime: trophies: 35 in trophy00.trp, 0 already unlocked
-Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGCREDITS.XVAG [84070002]
-Runtime: system module 0x8e loaded (host implementation)
-initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#0 done ... size:68719614238 offset:5656018944
-Runtime: mapped direct memory 0x1151200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#0 done ... @0x1151200000
-allocate a frame buffer #0 done ... @0x1151200000
-initialize> before sceKernelAllocateDirectMemory#1 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x151600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#1 done ... size:68719614238 offset:5660213248
-Runtime: mapped direct memory 0x1151600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#1 done ... @0x1151600000
-allocate a frame buffer #1 done ... @0x1151600000
-initialize> before sceKernelAllocateDirectMemory#2 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x151a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#2 done ... size:0 offset:5664407552
-Runtime: mapped direct memory 0x1151a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#2 done ... @0x1151a00000
-allocate a frame buffer #2 done ... @0x1151a00000
-initialize> before sceKernelAllocateDirectMemory#3 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x151e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#3 done ... size:0 offset:5668601856
-Runtime: mapped direct memory 0x1151e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#3 done ... @0x1151e00000
-allocate a frame buffer #3 done ... @0x1151e00000
-initialize> before sceKernelAllocateDirectMemory#4 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x152200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#4 done ... size:0 offset:5672796160
-Runtime: mapped direct memory 0x1152200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#4 done ... @0x1152200000
-allocate a frame buffer #4 done ... @0x1152200000
-initialize> before sceKernelAllocateDirectMemory#5 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x152600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#5 done ... size:0 offset:5676990464
-Runtime: mapped direct memory 0x1152600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#5 done ... @0x1152600000
-allocate a frame buffer #5 done ... @0x1152600000
-initialize> before sceKernelAllocateDirectMemory#6 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x152a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#6 done ... size:0 offset:5681184768
-Runtime: mapped direct memory 0x1152a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#6 done ... @0x1152a00000
-allocate a frame buffer #6 done ... @0x1152a00000
-initialize> before sceKernelAllocateDirectMemory#7 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x152e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#7 done ... size:0 offset:5685379072
-Runtime: mapped direct memory 0x1152e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#7 done ... @0x1152e00000
-allocate a frame buffer #7 done ... @0x1152e00000
-initialize> before sceKernelAllocateDirectMemory#8 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x153200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#8 done ... size:0 offset:5689573376
-Runtime: mapped direct memory 0x1153200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#8 done ... @0x1153200000
-allocate a frame buffer #8 done ... @0x1153200000
-initialize> before sceKernelAllocateDirectMemory#9 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x153600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#9 done ... size:0 offset:5693767680
-Runtime: mapped direct memory 0x1153600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#9 done ... @0x1153600000
-allocate a frame buffer #9 done ... @0x1153600000
-initialize> before sceKernelAllocateDirectMemory#10 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x153a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#10 done ... size:0 offset:5697961984
-Runtime: mapped direct memory 0x1153a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#10 done ... @0x1153a00000
-allocate a frame buffer #10 done ... @0x1153a00000
-initialize> before sceKernelAllocateDirectMemory#11 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x153e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#11 done ... size:0 offset:5702156288
-Runtime: mapped direct memory 0x1153e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#11 done ... @0x1153e00000
-allocate a frame buffer #11 done ... @0x1153e00000
-initialize> before sceKernelAllocateDirectMemory#12 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x154200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#12 done ... size:0 offset:5706350592
-Runtime: mapped direct memory 0x1154200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#12 done ... @0x1154200000
-allocate a frame buffer #12 done ... @0x1154200000
-initialize> before sceKernelAllocateDirectMemory#13 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x154600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#13 done ... size:0 offset:5710544896
-Runtime: mapped direct memory 0x1154600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#13 done ... @0x1154600000
-allocate a frame buffer #13 done ... @0x1154600000
-initialize> before sceKernelAllocateDirectMemory#14 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x154a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#14 done ... size:-527009462277394513 offset:5714739200
-Runtime: mapped direct memory 0x1154a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#14 done ... @0x1154a00000
-allocate a frame buffer #14 done ... @0x1154a00000
-initialize> before sceKernelAllocateDirectMemory#15 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x154e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#15 done ... size:7812730952330724417 offset:5718933504
-Runtime: mapped direct memory 0x1154e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#15 done ... @0x1154e00000
-allocate a frame buffer #15 done ... @0x1154e00000
-initialize> before sceKernelAllocateDirectMemory#16 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x155200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#16 done ... size:2317185868965956618 offset:5723127808
-Runtime: mapped direct memory 0x1155200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#16 done ... @0x1155200000
-allocate a frame buffer #16 done ... @0x1155200000
-initialize> before sceKernelAllocateDirectMemory#17 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x155600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#17 done ... size:948324591903467617 offset:5727322112
-Runtime: mapped direct memory 0x1155600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#17 done ... @0x1155600000
-allocate a frame buffer #17 done ... @0x1155600000
-initialize> before sceKernelAllocateDirectMemory#18 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x155a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#18 done ... size:7809840077988694316 offset:5731516416
-Runtime: mapped direct memory 0x1155a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#18 done ... @0x1155a00000
-allocate a frame buffer #18 done ... @0x1155a00000
-initialize> before sceKernelAllocateDirectMemory#19 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x155e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#19 done ... size:3473411147022757234 offset:5735710720
-Runtime: mapped direct memory 0x1155e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#19 done ... @0x1155e00000
-allocate a frame buffer #19 done ... @0x1155e00000
-initialize> before sceKernelAllocateDirectMemory#20 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x156200000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#20 done ... size:5284234545179410775 offset:5739905024
-Runtime: mapped direct memory 0x1156200000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#20 done ... @0x1156200000
-allocate a frame buffer #20 done ... @0x1156200000
-initialize> before sceKernelAllocateDirectMemory#21 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x156600000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#21 done ... size:4708267292889536069 offset:5744099328
-Runtime: mapped direct memory 0x1156600000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#21 done ... @0x1156600000
-allocate a frame buffer #21 done ... @0x1156600000
-initialize> before sceKernelAllocateDirectMemory#22 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x156a00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#22 done ... size:5479206233471262769 offset:5748293632
-Runtime: mapped direct memory 0x1156a00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#22 done ... @0x1156a00000
-allocate a frame buffer #22 done ... @0x1156a00000
-initialize> before sceKernelAllocateDirectMemory#23 ... size:4194304 align:2097152
-Runtime: direct allocation offset=0x156e00000, size=4194304 bytes, type=3
-initialize> sceKernelAllocateDirectMemory#23 done ... size:7020093809483849760 offset:5752487936
-Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
-initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
-allocate a frame buffer #23 done ... @0x1156e00000
-Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
-Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
-Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
-GPU [Render] <Warning> liverpool.cpp:932 operator(): Unimplemented IT_SET_PREDICATION
-Stall: 56.3 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 0.4 ms; 0 compiles 0.0 ms; GC 0.0 ms
-       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
-       GPU thread on CPU 3.5 ms; 0 images registered, 0.0 MB image uploads, 0.0 MB buffer uploads
-       157 draws, 0 dispatches, 20 submissions; GPU thread user 2.6 ms, kernel 0.1 ms, 0 preempted, 52 waits
-       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 0.0, staging 0.0, waiting for host copies 0.0
-       GPU thread page faults 3 (process 13491), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
-subtitle = 3293 40 140
-subtitle = 1 322 430
-subtitle = 2 435 537
-subtitle = 3 545 683
-subtitle = 4 688 778
-subtitle = 5 785 880
-subtitle = 6 901 988
-subtitle = 7 998 1077
-subtitle = 8 1085 1236
-subtitle = 9 1241 1326
-Draw preparation: 512 prepared pipelines used, 512 not (4 workers, 0 scanner rebases)
-GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
-GPU [Render.Vulkan] <Warning> buffer.cpp:505 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1120000000 size=512 MiB memory_type=5
-Stall: 151.3 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 2.8 ms; 0 compiles 0.0 ms; GC 0.0 ms
-       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
-       GPU thread on CPU 15.9 ms; 20 images registered, 17.0 MB image uploads, 0.0 MB buffer uploads
-       446 draws, 1 dispatches, 54 submissions; GPU thread user 3.8 ms, kernel 6.2 ms, 4 preempted, 70 waits
-       ms in: resident 0.0, protect 0.0, image create 0.4, image refresh 0.6, staging 0.0, waiting for host copies 0.0
-       GPU thread page faults 4 (process 152013), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
-Stall: 67.7 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 1.6 ms; 0 compiles 0.0 ms; GC 0.0 ms
-       fault handlers: 0 read faults 0.0 ms, write faults 2.7 ms
-       GPU thread on CPU 28.2 ms; 8 images registered, 7.0 MB image uploads, 0.0 MB buffer uploads
-       453 draws, 1 dispatches, 54 submissions; GPU thread user 4.7 ms, kernel 5.5 ms, 0 preempted, 20 waits
-       ms in: resident 0.0, protect 0.0, image create 0.1, image refresh 0.1, staging 0.0, waiting for host copies 0.0
-       GPU thread page faults 49 (process 2671), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
-Draw pipe: 295 draws/s pipelined, 69 drains/s that waited, stage A waited 0.6%, stage B busy 1.4%
-  drains by reason/s: WaitRegMem=4 (0.1%) rasterizer=65 (0.5%)
-  stage A waits over 0.5%:
-Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
-radv/amdgpu: The CS has been rejected, see dmesg for more information (-14).
-GPU [Debug] <Critical> vk_scheduler.cpp:502 SubmitExecution: Assertion Failed!
-Device lost during submit
-STOP: GPU library assertion failed (see GPU log above)
+Runtime: _init_env=1, atexit=2, __cxa_atexit=70, registered handlers=72
+Runtime: static guards acquired=25, released=25
+Runtime: guest threads created=12, exited=1, joined=0
+Runtime: CPU time by thread: session 312 s, 52 live threads, 331 s CPU (13% of 8 hardware threads)
+Runtime:   IntroLoaderThre             300770 ms ( 96.4% of one thread)
+Runtime:   main                         13800 ms (  4.4% of one thread)
+Runtime:   post_np_activit               5690 ms (  1.8% of one thread)
+Runtime:   brbDriver                     4620 ms (  1.5% of one thread)
+Runtime:   spartanport:win               2670 ms (  0.9% of one thread)
+Runtime:   spartanport:Pre               1530 ms (  0.5% of one thread)
+Runtime:   shadPS4:Present                720 ms (  0.2% of one thread)
+Runtime:   snd_stream_read                500 ms (  0.2% of one thread)
+Runtime:   SDLAudioP15                    240 ms (  0.1% of one thread)
+Runtime:   SceFiosIO                       80 ms (  0.0% of one thread)
+Runtime:   snd_stream_pars                 30 ms (  0.0% of one thread)
+Runtime:   wl_cursor_surfa                 20 ms (  0.0% of one thread)
+Runtime:   spartanport:Uff                 20 ms (  0.0% of one thread)
+Runtime:   spartanport:ker                  0 ms (  0.0% of one thread)
+Runtime:   shadPS4:GpuComm                  0 ms (  0.0% of one thread)
+Runtime: yields guest=0, zero sleeps=0
+Runtime: mutexes created=46, locks=87513495, unlocks=87518742
+Runtime: condition variables created=10, waits=558, wakeups=929
+Runtime: rwlocks created=3, reads=46, writes=2, unlocks=48
+Runtime: semaphores created=0, deleted=0, acquired=0, signals=0, timeouts=0
+Runtime: AppContent references=1, initialized=1, parameter queries=0, list queries=0
+Runtime: direct memory allocations=3, maps=3, live=5656018944, budget=7449083904
+Runtime: flexible maps=0, in use=0, protects=0, queries=0, regions=3
+Runtime: Ajm batches=0, jobs=0, ATRAC9 frames decoded=0
+Runtime: audio ports opened=3, buffers output=111896
+Runtime: pad reads=0, gamepad=none
+Runtime: save data mounts=1, memory writes=0
+Runtime: files opened=22, reads=467 (236242641 bytes), writes=1261, not found=1
+Runtime: memory operations=1237557
+ISA: most executed sites:
+  0x1c4b689 bextr 50077013
+  0x28470b bextr 1453456
+  0x18ed84 bextr 684646
+  0x298f0c bextr 667800
+  0x282af8 bextr 615130
+  0x2411e4 blsr 160545
+  0x2413bd bextr 98397
+  0x24138d bextr 50617
+  0x18efc2 andn 30974
+  0x18f040 andn 30974
+GPU: copy waits yielded 0 times
 
-— 游戏已退出（代码 23）—
+— 游戏已退出（代码 0）—
 
