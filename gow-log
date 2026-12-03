@@ -12,7 +12,7 @@ Patches: CUSA01740 01.02, eboot.bin sha256 6e72330e9092e5164049b865e5568f2d45090
 Patches: CUSA01740; 7 writes from ['Bug Fix - Texture Corruption Fix', 'Skip Any Video With X Button', 'Bug Fix - Startup Black Screen', 'Engine Floor - 25 FPS', 'Frame Rate Patch - 240 FPS']
 Engine frame rate: 60 FPS, live up to 240
 Glyphs: keyboard, on copies in /home/zongzi/.local/share/spartanport/out/glyphs; game files untouched
-Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-200721
+Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-201902
 CPU: missing MOVBE, F16C, BMI1, LZCNT
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_UI.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_UI.WAD
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_PERM.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_PERM.WAD
@@ -37,19 +37,21 @@ GPU [Render.Vulkan] <Warning> vk_instance.cpp:932 CollectImageFormatInfo: Surfac
 Swapchain: VSync on (Fifo)
 GPU [Render.Vulkan] <Warning> buffer.cpp:76 operator(): Stream memory selection: SPARTAN_STREAM_MEMORY='xmem' -> xmem
 GPU: memory tracking with userfaultfd write-protection
-GPU [Render.Vulkan] <Warning> buffer.cpp:484 Buffer: Stream buffer allocated: placement=xmem size=131072 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
-GPU [Render.Vulkan] <Warning> buffer.cpp:484 Buffer: Stream buffer allocated: placement=xmem size=64 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=131072 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=64 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 GPU [Render.Vulkan] <Warning> buffer_cache.cpp:110 BufferCache: BufferCache sparse backing selected device-local memory: memory_type=0 heap=0 heap_size=3840 MiB flags=0x1
 GPU: deferred image readback enabled (64 copies, 64 MiB pending limit); CPU reads use the previous frame's copy
 GPU: draw preparation workers: 4 (+1 scanner, 8 hardware threads)
 Object motion: off (enable in menu or SPARTAN_OBJECT_MOTION=1)
-GPU [Render.Vulkan] <Warning> buffer.cpp:484 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU profile: on (timestamp period 37.04 ns)
+GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 Overlay: menu ready (Insert or R3+L2)
-Pipeline startup: on demand, no bulk warm-up (536 saved programs)
+Pipeline startup: on demand, no bulk warm-up (570 saved programs)
 GPU: window and Vulkan presenter ready; SDK 0x02000071, 327 HLE symbols
 VideoOut: vblank 240 Hz, frame limit 60 FPS
 Patches: 7 writes, 33 bytes applied, 0 pointers rebased
 Red orbs: live multiplier ready (3 validated gain paths, 0.1x to 100x)
+Disk shaders: prefetch read 570 programs (17.2 MB) in 28 ms
 Cheats: health ready (live toggle, initially disabled unless saved)
 Cheats: magic ready (live toggle, initially disabled unless saved)
 Cheats: item meter ready (live toggle, initially disabled unless saved)
@@ -93,9 +95,9 @@ Runtime: system module 0xa0 loaded (host implementation)
 Runtime: guest thread 'SaveDataDialogJobThread' created (stack=65536, prio=700)
 Runtime: system module 0xa4 loaded (host implementation)
 Runtime: guest thread 'LoadUnlocksPrefs' created (stack=65536, prio=700)
-Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
 Runtime: UserService initialized (user 1 logged in)
 Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
+Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
 Runtime: mapped direct memory 0x10b0000000, size=2569011200, prot=0x33
 Runtime: direct allocation offset=0x149200000, size=134217728 bytes, type=0
 Runtime: mapped direct memory 0x1149200000, size=134217728, prot=0x33
@@ -1375,8 +1377,58 @@ WAD_STATS: WAD R_I_Light            ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_I_Light0           fSize  10185376 bytes   9.7 mb
 Runtime: system module 0xad loaded (host implementation)
 Runtime: guest thread 'TrophyUtil::TrophyUnlock' created (stack=1048576, prio=700)
-Disk shaders: prefetch read 533 programs (16.1 MB) in 359 ms
-Disk shaders: 4 programs, 5 permutations read (30.8 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
+GPU profile: 16.59 ms/frame over 293 frames, 6 labels
+  16.414 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.171 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.001 ms/frame   0.0/frame  image upload R8G8B8A8Srgb 1920x1080
+   0.001 ms/frame   0.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 672262b76bb7e335 ps 672262b7f40b5c3d
+   0.000 ms/frame   0.0/frame  image upload Bc1RgbaUnormBlock 1920x1080
+   0.000 ms/frame   0.0/frame  image upload Bc4UnormBlock 1920x1080
+Image creates: 5 in 5 s
+  1 x 0x10b9a08000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
+  1 x 0x10ba200000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
+  1 x 0x10ba9f8000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as video out: nothing cached
+  1 x 0x1025600000 1920x1080 Bc4UnormBlock pitch 1920 tile 13 as texture (sampled): nothing cached
+  1 x 0x1025a00000 1920x1080 Bc1RgbaUnormBlock pitch 1920 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
+Readback byte rule: 0 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Frame stats: 60.3 FPS, worst frame 33.5 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.7 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 3 pending draws; 302 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 200.57 us/draw, 3 draws/frame, idle 6.9%; blocked: recorder 0.1%, host copies 0.2% (1/frame), copy threads 0.1%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Disk shaders: 4 programs, 5 permutations read (0.2 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.026 ms, semaphore wait 0.023 ms, max wait 0.001 ms
+Wait profile: buffer.cpp:634; 4 calls, CPU submit 0.000 ms, semaphore wait 0.000 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 604 calls, total 15.135 ms, max 2.269 ms
+CPU profile: TextureCache::FindImage; 319 calls, total 0.673 ms, max 0.254 ms
+CPU profile: TextureCache::RefreshImage; 5 calls, total 0.501 ms, max 0.304 ms
+CPU profile: BufferCache::ObtainBuffer; 598 calls, total 0.432 ms, max 0.008 ms
+CPU profile: TextureCache::RegisterImage; 5 calls, total 0.241 ms, max 0.211 ms
+CPU profile: BufferCache::ObtainBufferForImage; 5 calls, total 0.050 ms, max 0.025 ms
+CPU profile: TextureCache::ResolveReadbacks; 608 calls, total 0.031 ms, max 0.000 ms
+Frame pacing: median 16.67 ms, stddev 1.89 ms, p99 16.91 ms, 2 frames over 1.5x median
+Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+GPU profile: 16.67 ms/frame over 300 frames, 2 labels
+  16.477 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.188 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
+Readback byte rule: 0 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Frame stats: 60.0 FPS, worst frame 16.9 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 88.10 us/draw, 3 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 0.2% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.021 ms, semaphore wait 0.019 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 600 calls, total 10.944 ms, max 0.055 ms
+CPU profile: BufferCache::ObtainBuffer; 600 calls, total 0.374 ms, max 0.003 ms
+CPU profile: TextureCache::FindImage; 300 calls, total 0.277 ms, max 0.016 ms
+CPU profile: TextureCache::ResolveReadbacks; 600 calls, total 0.027 ms, max 0.000 ms
+Frame pacing: median 16.66 ms, stddev 0.03 ms, p99 16.78 ms, 0 frames over 1.5x median
+Draw preparation: 2030 prepared pipelines used, 18 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 349 draws/s pipelined, 107 drains/s that waited, stage A waited 0.6%, stage B busy 0.7%
+  drains by reason/s: WaitRegMem=17 (0.1%) rasterizer=89 (0.5%)
+  stage A waits over 0.5%: OnSubmit:1487 0.5%
 Runtime: save data 'USERDATA' mounted at /savedata0 (existing)
 Runtime: semaphore id=1, attr=1, initial=0, max=1024
 Runtime: guest thread 'WorkerThread0' created (stack=262144, prio=767)
@@ -1386,7 +1438,31 @@ Runtime: guest thread 'WorkerThread3' created (stack=262144, prio=700)
 Runtime: guest thread 'WorkerThread4' created (stack=262144, prio=700)
 Runtime: pad map: 0 gamepad and 21 keyboard buttons remapped
 Runtime: stick prompts: adaptive mouse
-GPU [Render.Vulkan] <Warning> vk_runtime.cpp:567 CopyColorAndDepth: Unimplemented depth overlap copy
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
+Readback byte rule: 0 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Stall: 2993.6 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.1 ms, host copies 0.0 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
+       GPU thread on CPU 1.8 ms; 1 images registered, 2.4 MB image uploads, 0.0 MB buffer uploads
+       15 draws, 0 dispatches, 7 submissions; GPU thread user 1.3 ms, kernel 0.6 ms, 0 preempted, 29 waits
+       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 0.2, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 41 (process 364962), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Frame stats: 36.8 FPS, worst frame 2993.6 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 3.5 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 14 pending draws; 284 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 104.71 us/draw, 2 draws/frame, idle 38.8%; blocked: recorder 0.0%, host copies 0.1% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.4 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 284 calls, CPU submit 0.023 ms, semaphore wait 0.020 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 579 calls, total 9.197 ms, max 0.144 ms
+CPU profile: TextureCache::FindImage; 285 calls, total 0.339 ms, max 0.078 ms
+CPU profile: BufferCache::ObtainBuffer; 403 calls, total 0.322 ms, max 0.006 ms
+CPU profile: TextureCache::RefreshImage; 1 calls, total 0.211 ms, max 0.211 ms
+CPU profile: TextureCache::RegisterImage; 1 calls, total 0.041 ms, max 0.041 ms
+CPU profile: TextureCache::ResolveReadbacks; 405 calls, total 0.022 ms, max 0.000 ms
+CPU profile: BufferCache::ObtainBufferForImage; 1 calls, total 0.008 ms, max 0.008 ms
+Frame pacing: median 16.67 ms, stddev 176.34 ms, p99 16.77 ms, 1 frames over 1.5x median
+GPU profile: 16.67 ms/frame over 289 frames, 2 labels
+  16.509 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.157 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
 Runtime: trophies: 35 in trophy00.trp, 0 already unlocked
 Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGCREDITS.XVAG [84070002]
 GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
@@ -1537,7 +1613,7 @@ Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
 initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
 allocate a frame buffer #23 done ... @0x1156e00000
 Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
-GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
+GPU [Render.Vulkan] <Warning> buffer.cpp:469 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
 Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
 Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
 subtitle = 3293 40 140
@@ -1550,10 +1626,82 @@ subtitle = 6 901 988
 subtitle = 7 998 1077
 subtitle = 8 1085 1236
 subtitle = 9 1241 1326
-Disk shaders: 165 programs, 172 permutations read (41.2 ms GPU thread); 171 used, 0 compiled; pipeline keys 0 written, 95 already saved
+Draw preparation: 604 prepared pipelines used, 420 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 736 draws/s pipelined, 38 drains/s that waited, stage A waited 2.0%, stage B busy 2.5%
+  drains by reason/s: WaitRegMem=11 (1.1%) rasterizer=27 (0.9%)
+  stage A waits over 0.5%: ProcessGraphics:1270 1.1% OnSubmit:1487 0.9%
+Frame stats: 60.4 FPS, worst frame 16.7 ms (vblank 240 Hz); 1 shader/pipeline compiles, 0.1 ms; async: capture 0.0 ms, workers 11.4 ms, sync wait 0.0 ms, snapshots 0.5 ms, GPU capture wait 0.0 ms, 445 pending draws; 302 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 104.19 us/draw, 155 draws/frame, idle 0.2%; blocked: recorder 0.1%, host copies 4.3% (4/frame), copy threads 0.3%, GPU ticks 0.2%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 2.4 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 302 calls, CPU submit 0.025 ms, semaphore wait 10.878 ms, max wait 8.188 ms
+Wait profile: buffer.cpp:634; 1246 calls, CPU submit 0.061 ms, semaphore wait 0.060 ms, max wait 0.009 ms
+CPU profile: TextureCache::ProcessDownloadImages; 3865 calls, total 340.586 ms, max 6.524 ms
+CPU profile: BufferCache::ObtainBuffer; 78113 calls, total 42.366 ms, max 11.039 ms
+CPU profile: TextureCache::FindImage; 6599 calls, total 8.253 ms, max 0.747 ms
+CPU profile: TextureCache::ResolveReadbacks; 80256 calls, total 7.892 ms, max 0.617 ms
+CPU profile: TextureCache::RefreshImage; 14502 calls, total 6.123 ms, max 0.291 ms
+CPU profile: BufferCache::ObtainBufferForImage; 436 calls, total 1.351 ms, max 0.191 ms
+CPU profile: BufferCache::EnsureResident; 10237 calls, total 0.773 ms, max 0.007 ms
+CPU profile: BufferCache::SynchronizeMemory; 10237 calls, total 0.283 ms, max 0.001 ms
+CPU profile: TextureCache::RegisterImage; 199 calls, total 0.126 ms, max 0.041 ms
+Frame pacing: median 16.67 ms, stddev 1.08 ms, p99 16.69 ms, 0 frames over 1.5x median
+Image creates: 196 in 5 s
+  1 x 0x10d5ea5700 128x128 Bc1RgbaUnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+  1 x 0x10c42d0000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 14 as render target: nothing cached
+  1 x 0x10c6b30000 1920x1080 D32SfloatS8Uint pitch 2048 tile 0 as depth target: nothing cached
+  1 x 0x10bd9d0000 1920x1080 D32SfloatS8Uint pitch 1920 tile 1 as depth target: nothing cached
+  1 x 0x10c76a0000 1920x1080 R32Sfloat pitch 1920 tile 14 as render target: nothing cached
+  1 x 0x10c8c00000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 14 as render target: nothing cached
+  1 x 0x10bb9f0000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 14 as texture: nothing cached
+  1 x 0x10ca910000 1920x1080 R16G16Sfloat pitch 1920 tile 14 as render target: nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 594, completed 592, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 15.82 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 303 copies, 0 CPU accesses while pending
+Readback image 0x113bff0000: 1920x1080, 32 bits, R8G8B8A8Unorm, 121 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 85 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 85 copies, 0 CPU accesses while pending
+Disk shaders: 169 programs, 176 permutations read (7.7 ms GPU thread); 175 used, 0 compiled; pipeline keys 0 written, 97 already saved
+GPU profile: 26.43 ms/frame over 303 frames, 142 labels
+  23.242 ms/frame   2.4/frame  (between submissions: GPU idle)
+   0.650 ms/frame   0.4/frame  image download R8G8B8A8Unorm 1920x1080
+   0.184 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs bb6a467dd381d0b6 ps bb6a467defc0ddff
+   0.178 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.153 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 747ae935a0bd447a ps 747ae9356e32c4af
+   0.145 ms/frame   1.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.145 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 4add57aa8b1a1fbc ps 4add57aa5eec8eb1
+   0.140 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.132 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.126 ms/frame   1.1/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.098 ms/frame   1.1/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs f69be37a77985107 ps f69be37a6077859a
+   0.096 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.075 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.071 ms/frame   0.2/frame  image upload R8Unorm 1920x1080
+   0.071 ms/frame   0.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 389ff359a6600ae9 ps 389ff35920ae10eb
+   0.062 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.062 ms/frame   1.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 4aec30af299c282c ps 4aec30af92955845
+   0.047 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.046 ms/frame   0.6/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.042 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.040 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.039 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.039 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 2d5c147277985107 ps 2d5c1472b60ec3cc
+   0.039 ms/frame   0.5/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.036 ms/frame   0.2/frame  image upload R8G8Unorm 960x540
+   0.034 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.031 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.031 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.031 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.027 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 06a65fa677985107 ps 06a65fa6ddab4a1a
+Draw preparation: 44733 prepared pipelines used, 4419 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 49152 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 13224 draws/s pipelined, 115 drains/s that waited, stage A waited 8.1%, stage B busy 13.4%
+  drains by reason/s: WaitRegMem=60 (6.8%) rasterizer=55 (1.3%)
+  stage A waits over 0.5%: OnSubmit:1487 1.3% ProcessGraphics:1270 6.8%
 WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
-Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGINT.XVAG [84090003]
+Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGINT.XVAG [840a0003]
 initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
 Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
 initialize> sceKernelAllocateDirectMemory#0 done ... size:4194304 offset:5656018944
@@ -1721,7 +1869,6 @@ WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
 WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
 WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
-Disk shaders: 183 programs, 190 permutations read (41.6 ms GPU thread); 189 used, 0 compiled; pipeline keys 0 written, 107 already saved
 WAD_STATS: WAD Pos050               fSize 341946576 bytes 326.1 mb
 WAD_STATS: WAD R_Grunt03            alloc   5242880 bytes   5.0 mb
 WAD_STATS: WAD R_Grunt03            ax8    41943040 bytes  40.0 mb
@@ -1736,25 +1883,236 @@ WAD_STATS: WAD R_PosHorse00         alloc  12582912 bytes  12.0 mb
 WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_PosHorse00         alloc  12582912 bytes  12.0 mb
 WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
+Image creates: 5 in 5 s
+  1 x 0x10d1a01600 64x64 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d1a0b600 64x64 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10bb1f0000 1920x1080 R8G8B8A8Srgb pitch 1920 tile 10 as render target: nothing cached
+  1 x 0x10c6970000 480x270 R8G8B8A8Srgb pitch 512 tile 14 as render target: nothing cached
+  1 x 0x10c6a10000 480x270 R8G8B8A8Srgb pitch 512 tile 14 as render target: nothing cached
+Partial height views: 0 in 5 s
+Disk shaders: 183 programs, 190 permutations read (8.0 ms GPU thread); 189 used, 0 compiled; pipeline keys 0 written, 107 already saved
+Readback profile: queued 601, completed 600, demand/budget waits 64, canceled 0, pending 0.01 MiB, peak 0.01 MiB
+Readback source image-refresh: hits 64, waits 64, wait 146.467 ms, max 3.137 ms, 0.03 MiB
+Readback byte rule: 236 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 151 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+GPU profile: 16.67 ms/frame over 300 frames, 68 labels
+  12.671 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.436 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs bb6a467dd381d0b6 ps bb6a467defc0ddff
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.318 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.255 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 747ae935a0bd447a ps 747ae9356e32c4af
+   0.240 ms/frame   3.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.223 ms/frame   2.0/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.162 ms/frame   2.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs f69be37a77985107 ps f69be37a6077859a
+   0.148 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 4add57aa8b1a1fbc ps 4add57aa5eec8eb1
+   0.138 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.116 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.090 ms/frame   1.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs eb5091714ee8cbbf ps eb50917148e7d775
+   0.087 ms/frame   1.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.077 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.074 ms/frame   1.0/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.071 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.070 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.064 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 2d5c147277985107 ps 2d5c1472b60ec3cc
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.057 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.046 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 06a65fa677985107 ps 06a65fa6ddab4a1a
+   0.043 ms/frame   0.4/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+   0.036 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 9bd6fc4ea6600ae9 ps 9bd6fc4ebec71968
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 1.6 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 43 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 52.78 us/draw, 310 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 4.4% (5/frame), copy threads 0.1%, GPU ticks 2.9%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.2 ms; pools retained 0, reused 0
+Wait profile: texture_cache.cpp:159; 64 calls, CPU submit 0.006 ms, semaphore wait 146.389 ms, max wait 3.136 ms
+Wait profile: buffer.cpp:634; 575 calls, CPU submit 0.041 ms, semaphore wait 0.078 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.019 ms, semaphore wait 0.043 ms, max wait 0.001 ms
+CPU profile: TextureCache::ResolveReadbacks; 154291 calls, total 269.907 ms, max 3.148 ms
+CPU profile: TextureCache::ProcessDownloadImages; 4618 calls, total 248.784 ms, max 2.654 ms
+CPU profile: TextureCache::RefreshImage; 20486 calls, total 151.952 ms, max 3.159 ms
+CPU profile: BufferCache::ObtainBuffer; 152211 calls, total 58.798 ms, max 0.027 ms
+CPU profile: TextureCache::FindImage; 7584 calls, total 3.342 ms, max 0.042 ms
+CPU profile: BufferCache::EnsureResident; 20024 calls, total 1.386 ms, max 0.007 ms
+CPU profile: BufferCache::ObtainBufferForImage; 411 calls, total 0.756 ms, max 0.025 ms
+CPU profile: BufferCache::SynchronizeMemory; 20024 calls, total 0.536 ms, max 0.001 ms
+CPU profile: TextureCache::RegisterImage; 5 calls, total 0.002 ms, max 0.000 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.69 ms, 0 frames over 1.5x median
 WAD_STATS: WAD R_PosHorse00         fSize  74816432 bytes  71.4 mb
+Draw preparation: 87722 prepared pipelines used, 4438 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 93184 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 18249 draws/s pipelined, 109 drains/s that waited, stage A waited 10.3%, stage B busy 17.6%
+  drains by reason/s: WaitRegMem=60 (10.2%) rasterizer=49 (0.1%)
+  stage A waits over 0.5%: ProcessGraphics:1270 10.2%
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 600, completed 600, demand/budget waits 0, canceled 0, pending 0.01 MiB, peak 0.01 MiB
+Readback byte rule: 301 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+GPU profile: 16.66 ms/frame over 300 frames, 61 labels
+  12.377 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.764 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs bb6a467dd381d0b6 ps bb6a467defc0ddff
+   0.519 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.238 ms/frame   2.0/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.180 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 747ae935a0bd447a ps 747ae9356e32c4af
+   0.156 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.155 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 4add57aa8b1a1fbc ps 4add57aa5eec8eb1
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.103 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.077 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.076 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.074 ms/frame   1.0/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.070 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.069 ms/frame   3.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.057 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.049 ms/frame   2.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs f69be37a77985107 ps f69be37a6077859a
+   0.045 ms/frame   1.0/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+   0.028 ms/frame   1.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 4aec30af299c282c ps 4aec30af92955845
+   0.027 ms/frame   1.0/frame  image upload R8G8B8A8Unorm 32x32
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 67.40 us/draw, 242 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 5.0% (5/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 603 calls, CPU submit 0.047 ms, semaphore wait 0.090 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.025 ms, semaphore wait 0.042 ms, max wait 0.008 ms
+CPU profile: TextureCache::ProcessDownloadImages; 4510 calls, total 271.283 ms, max 1.310 ms
+CPU profile: BufferCache::ObtainBuffer; 125740 calls, total 49.924 ms, max 0.055 ms
+CPU profile: TextureCache::ResolveReadbacks; 127863 calls, total 11.259 ms, max 0.054 ms
+CPU profile: TextureCache::RefreshImage; 20232 calls, total 3.860 ms, max 0.014 ms
+CPU profile: TextureCache::FindImage; 7900 calls, total 2.912 ms, max 0.044 ms
+CPU profile: BufferCache::EnsureResident; 17039 calls, total 1.201 ms, max 0.007 ms
+CPU profile: BufferCache::ObtainBufferForImage; 305 calls, total 0.590 ms, max 0.003 ms
+CPU profile: BufferCache::SynchronizeMemory; 17039 calls, total 0.483 ms, max 0.007 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.69 ms, 0 frames over 1.5x median
+Draw preparation: 69616 prepared pipelines used, 4112 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 73728 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 15972 draws/s pipelined, 118 drains/s that waited, stage A waited 7.5%, stage B busy 14.1%
+  drains by reason/s: WaitRegMem=60 (7.4%) rasterizer=58 (0.1%)
+  stage A waits over 0.5%: ProcessGraphics:1270 7.4%
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
-GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1040000000 size=1024 MiB memory_type=5
+GPU [Render.Vulkan] <Warning> buffer.cpp:469 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1040000000 size=1024 MiB memory_type=5
+Image creates: 174 in 5 s
+  1 x 0x10e3fb9d00 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): nothing cached
+  1 x 0x11513fe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151200000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x11517fe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151600000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151bfe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151a00000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151ffe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 604, completed 601, demand/budget waits 0, canceled 0, pending 0.51 MiB, peak 15.82 MiB
+Readback byte rule: 298 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x113dff0000: 1920x1080, 32 bits, R8G8B8A8Unorm, 126 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 86 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 85 copies, 0 CPU accesses while pending
+Disk shaders: 372 programs, 395 permutations read (15.3 ms GPU thread); 387 used, 0 compiled; pipeline keys 0 written, 211 already saved
+GPU profile: 16.71 ms/frame over 300 frames, 122 labels
+  13.393 ms/frame   2.4/frame  (between submissions: GPU idle)
+   0.680 ms/frame   0.4/frame  image download R8G8B8A8Unorm 1920x1080
+   0.245 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs bb6a467dd381d0b6 ps bb6a467defc0ddff
+   0.184 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.184 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.161 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.145 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 4add57aa8b1a1fbc ps 4add57aa5eec8eb1
+   0.135 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 747ae935a0bd447a ps 747ae9356e32c4af
+   0.130 ms/frame   1.2/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.088 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.079 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.076 ms/frame   0.2/frame  image upload R8Unorm 1920x1080
+   0.059 ms/frame   0.6/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.056 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.050 ms/frame   1.7/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.050 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.044 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.041 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 389ff359a6600ae9 ps 389ff35920ae10eb
+   0.040 ms/frame   0.6/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.039 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.038 ms/frame   0.2/frame  image upload R8G8Unorm 960x540
+   0.035 ms/frame   1.1/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs f69be37a77985107 ps f69be37a6077859a
+   0.034 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.034 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.033 ms/frame   0.6/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.033 ms/frame   1.1/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.032 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.032 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.032 ms/frame   0.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
+Render state memo: 200682 hits, 61461 misses; texture sets: 84280 hits, 41190 misses
+  texture set misses: other key 2295, generation 1468, image check 37427, other 0
+  scene proxies sampled directly: 0 bindings
+Frame stats: 60.0 FPS, worst frame 17.6 ms (vblank 240 Hz); 2 shader/pipeline compiles, 0.2 ms; async: capture 0.0 ms, workers 14.2 ms, sync wait 0.0 ms, snapshots 1.5 ms, GPU capture wait 0.0 ms, 720 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 100.92 us/draw, 162 draws/frame, idle 0.5%; blocked: recorder 0.1%, host copies 3.7% (4/frame), copy threads 0.1%, GPU ticks 0.1%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 7.5 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.026 ms, semaphore wait 3.976 ms, max wait 3.929 ms
+Wait profile: buffer.cpp:634; 524 calls, CPU submit 0.036 ms, semaphore wait 0.061 ms, max wait 0.001 ms
+CPU profile: TextureCache::ProcessDownloadImages; 4003 calls, total 302.556 ms, max 2.267 ms
+CPU profile: BufferCache::ObtainBuffer; 85424 calls, total 34.554 ms, max 0.969 ms
+CPU profile: TextureCache::FindImage; 7497 calls, total 8.045 ms, max 0.323 ms
+CPU profile: TextureCache::ResolveReadbacks; 87599 calls, total 7.843 ms, max 0.041 ms
+CPU profile: TextureCache::RefreshImage; 15005 calls, total 6.473 ms, max 0.320 ms
+CPU profile: BufferCache::ObtainBufferForImage; 435 calls, total 1.332 ms, max 0.035 ms
+CPU profile: BufferCache::EnsureResident; 13503 calls, total 1.080 ms, max 0.010 ms
+CPU profile: BufferCache::SynchronizeMemory; 13503 calls, total 0.364 ms, max 0.006 ms
+CPU profile: TextureCache::RegisterImage; 182 calls, total 0.053 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.08 ms, p99 16.71 ms, 0 frames over 1.5x median
 WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
-WAD_STATS: WAD PosSkyBox_050        fSize   5467168 bytes   5.2 mb
 int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
 Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
 Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
+WAD_STATS: WAD PosSkyBox_050        fSize   5467168 bytes   5.2 mb
 WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
 WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
 WAD_STATS: WAD R_SoulCerberus00     fSize   6514928 bytes   6.2 mb
-Disk shaders: 399 programs, 423 permutations read (50.1 ms GPU thread); 416 used, 2 compiled; pipeline keys 3 written, 223 already saved
-Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/PSDNINT.XVAG [840e0004]
+Draw preparation: 47275 prepared pipelines used, 3925 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 52224 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Stall: 46.0 ms frame; waits: readback 21.1 ms, GPU ticks 14.4 ms, recorder 0.0 ms, host copies 0.5 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 20.2 ms
+       GPU thread on CPU 45.9 ms; 14 images registered, 10.6 MB image uploads, 0.0 MB buffer uploads
+       3027 draws, 2 dispatches, 58 submissions; GPU thread user 15.8 ms, kernel 7.1 ms, 0 preempted, 9 waits
+       ms in: resident 0.0, protect 0.0, image create 0.4, image refresh 0.1, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 0 (process 3979), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Stall: 47.7 ms frame; waits: readback 21.7 ms, GPU ticks 15.1 ms, recorder 0.0 ms, host copies 0.5 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 20.6 ms
+       GPU thread on CPU 47.7 ms; 27 images registered, 16.6 MB image uploads, 0.0 MB buffer uploads
+       3016 draws, 2 dispatches, 58 submissions; GPU thread user 10.0 ms, kernel 11.9 ms, 0 preempted, 5 waits
+       ms in: resident 0.0, protect 0.0, image create 0.5, image refresh 0.2, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 0 (process 4081), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Draw pipe: 29361 draws/s pipelined, 104 drains/s that waited, stage A waited 15.4%, stage B busy 26.9%
+  drains by reason/s: WaitRegMem=50 (6.0%) rasterizer=54 (9.4%)
+  stage A waits over 0.5%: OnSubmit:1487 9.4% ProcessGraphics:1270 6.0%
+Render state memo: 254717 hits, 7426 misses; texture sets: 103621 hits, 40582 misses
+  texture set misses: other key 755, generation 5520, image check 34307, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 252624 hits, 9519 misses; texture sets: 82049 hits, 37312 misses
+  texture set misses: other key 478, generation 112, image check 36722, other 0
+  scene proxies sampled directly: 0 bindings
+Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/PSDNINT.XVAG [840f0003]
 Runtime: open(/app0/EXEC/CINEMATICS/PSDNINT.TXT) -> not found
 initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
 Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
@@ -1903,28 +2261,1177 @@ allocate a frame buffer #23 done ... @0x1156e00000
 Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
 Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
 Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
-Disk shaders: 413 programs, 437 permutations read (50.7 ms GPU thread); 431 used, 2 compiled; pipeline keys 3 written, 231 already saved
-Disk shaders: 415 programs, 439 permutations read (50.8 ms GPU thread); 433 used, 2 compiled; pipeline keys 3 written, 232 already saved
-Disk shaders: 439 programs, 463 permutations read (51.9 ms GPU thread); 462 used, 2 compiled; pipeline keys 3 written, 249 already saved
-Disk shaders: 449 programs, 473 permutations read (52.3 ms GPU thread); 472 used, 2 compiled; pipeline keys 3 written, 254 already saved
-Pipeline binary cache: 254 hits, 3 compiled, 0 rejected, 3 saved, 0 cache errors (restore 0.022 ms, compile 22.120 ms each)
-Pipeline binaries: 6 shared binaries written, 0 already shared
-GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1000000000 size=1024 MiB memory_type=5
+Image creates: 566 in 5 s
+  1 x 0x10d039ae00 256x128 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d3461200 4096x248 R32G32B32A32Uint pitch 4096 tile 8 as storage: overlap unresolved (1 cached; was 0x10d3461200 4096x1024 R8G8B8A8Unorm pitch 4096 tile 13)
+  1 x 0x10d6e56900 512x8 R32G32B32A32Uint pitch 512 tile 8 as texture: nothing cached
+  1 x 0x10d43e1200 512x8 R32G32B32A32Uint pitch 512 tile 8 as storage: nothing cached
+  1 x 0x10d6e66900 32x8 R32G32B32A32Uint pitch 32 tile 8 as texture: nothing cached
+  1 x 0x10d43f1200 32x8 R32G32B32A32Uint pitch 32 tile 8 as storage: nothing cached
+  1 x 0x10d6e67900 8x8 R32G32B32A32Uint pitch 8 tile 8 as texture: nothing cached
+  1 x 0x10d43f2200 8x8 R32G32B32A32Uint pitch 8 tile 8 as storage: nothing cached
+Partial height views: 199 in 5 s
+  102 x 0x10bb1f0000 R8G8B8A8Uint rows 23-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  97 x 0x10ca118000 R8G8B8A8Uint rows 23-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 1052, completed 1055, demand/budget waits 20, canceled 0, pending 0.25 MiB, peak 16.28 MiB
+Readback source image-refresh: hits 19, waits 18, wait 92.013 ms, max 15.086 ms, 48.89 MiB
+Readback source image-free: hits 1, waits 1, wait 13.115 ms, max 13.115 ms, 1.34 MiB
+Readback byte rule: 280 CPU writes went on without waiting
+Readback exact waits: 294 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 287 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 144 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 144 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 143 copies, 0 CPU accesses while pending
+Disk shaders: 409 programs, 433 permutations read (17.1 ms GPU thread); 427 used, 0 compiled; pipeline keys 0 written, 233 already saved
+GPU profile: 17.40 ms/frame over 288 frames, 180 labels
+  10.240 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.909 ms/frame   8.0/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.769 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.423 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.419 ms/frame   6.8/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.326 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.273 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.250 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.227 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.218 ms/frame   7.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.217 ms/frame   0.6/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 71f89d932abf2a24 ps 71f89d938b222cc9
+   0.195 ms/frame   0.1/frame  image upload R32G32B32A32Uint 4096x208
+   0.163 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.105 ms/frame   0.0/frame  image download R32G32B32A32Uint 4096x208
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.090 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.081 ms/frame   1.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.078 ms/frame   0.0/frame  image upload R32G32B32A32Uint 4096x168
+   0.075 ms/frame   0.0/frame  image upload R32G32B32A32Uint 4096x240
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.066 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.064 ms/frame   7.0/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   0.0/frame  image upload R32G32B32A32Uint 4096x248
+Frame stats: 57.3 FPS, worst frame 47.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 3.4 ms, sync wait 0.0 ms, snapshots 0.2 ms, GPU capture wait 0.0 ms, 27 pending draws; 287 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 7.68 us/draw, 2205 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 7.6% (12/frame), copy threads 1.2%, GPU ticks 2.1%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 4.2 ms; pools retained 0, reused 0
+Wait profile: texture_cache.cpp:159; 20 calls, CPU submit 0.161 ms, semaphore wait 104.949 ms, max wait 15.085 ms
+Wait profile: buffer.cpp:634; 811 calls, CPU submit 0.044 ms, semaphore wait 0.077 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 287 calls, CPU submit 0.019 ms, semaphore wait 0.043 ms, max wait 0.005 ms
+CPU profile: BufferCache::ObtainBuffer; 1584505 calls, total 511.805 ms, max 0.869 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6513 calls, total 440.498 ms, max 5.732 ms
+CPU profile: TextureCache::ResolveReadbacks; 1588070 calls, total 376.207 ms, max 21.744 ms
+CPU profile: TextureCache::RefreshImage; 103787 calls, total 181.755 ms, max 21.768 ms
+CPU profile: TextureCache::FindImage; 20046 calls, total 36.465 ms, max 17.612 ms
+CPU profile: BufferCache::EnsureResident; 360207 calls, total 19.761 ms, max 0.011 ms
+CPU profile: BufferCache::SynchronizeMemory; 360207 calls, total 8.506 ms, max 0.009 ms
+CPU profile: BufferCache::ObtainBufferForImage; 1139 calls, total 1.933 ms, max 0.036 ms
+CPU profile: TextureCache::RegisterImage; 558 calls, total 0.121 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 3.70 ms, p99 36.96 ms, 9 frames over 1.5x median
+Draw preparation: 628931 prepared pipelines used, 13117 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 644096 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 122031 draws/s pipelined, 82 drains/s that waited, stage A waited 21.0%, stage B busy 63.3%
+  drains by reason/s: WaitRegMem=55 (17.9%) rasterizer=28 (3.1%)
+  stage A waits over 0.5%: ProcessGraphics:1270 17.9% OnSubmit:1487 3.1%
+Render state memo: 248952 hits, 13191 misses; texture sets: 66245 hits, 37697 misses
+  texture set misses: other key 508, generation 166, image check 37023, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 8 in 5 s
+  1 x 0x10e3bfd400 1024x1024 Bc3UnormBlock pitch 1024 tile 13 as texture (sampled): overlap unresolved (3 cached; was 0x10e350d500 4096x208 R32G32B32A32Uint pitch 4096 tile 8)
+  1 x 0x10dffeb600 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (3 cached; was 0x10dffaed00 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13)
+  1 x 0x10e5f67300 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13 as texture (sampled): overlap unresolved (3 cached; was 0x10e5e6d300 1024x1024 Bc3UnormBlock pitch 1024 tile 13)
+  1 x 0x10e5d65d00 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13 as texture (sampled): overlap unresolved (2 cached; was 0x10e5d16f00 1024x1024 Bc3UnormBlock pitch 1024 tile 13)
+  1 x 0x10e782cf00 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): overlap unresolved (1 cached; was 0x10e712e100 4096x208 R32G32B32A32Uint pitch 4096 tile 8)
+  1 x 0x10e4556800 2048x1024 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (1 cached; was 0x10e4510100 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13)
+  1 x 0x10d0243e00 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e77ea300 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+Partial height views: 94 in 5 s
+  47 x 0x10bb1f0000 R8G8B8A8Uint rows 761-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  47 x 0x10ca118000 R8G8B8A8Uint rows 761-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 900, completed 900, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 417 programs, 441 permutations read (17.4 ms GPU thread); 435 used, 0 compiled; pipeline keys 0 written, 237 already saved
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.7 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 4 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 14.27 us/draw, 1148 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 6.4% (11/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.1 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 604 calls, CPU submit 0.041 ms, semaphore wait 0.085 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.019 ms, semaphore wait 0.032 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6405 calls, total 339.760 ms, max 2.167 ms
+CPU profile: BufferCache::ObtainBuffer; 653795 calls, total 260.400 ms, max 0.639 ms
+CPU profile: TextureCache::ResolveReadbacks; 656281 calls, total 56.474 ms, max 0.637 ms
+CPU profile: BufferCache::EnsureResident; 192423 calls, total 11.724 ms, max 0.009 ms
+CPU profile: TextureCache::RefreshImage; 68526 calls, total 5.429 ms, max 0.022 ms
+CPU profile: BufferCache::SynchronizeMemory; 192423 calls, total 4.842 ms, max 0.011 ms
+CPU profile: TextureCache::FindImage; 8475 calls, total 4.437 ms, max 0.333 ms
+CPU profile: BufferCache::ObtainBufferForImage; 449 calls, total 0.701 ms, max 0.011 ms
+CPU profile: TextureCache::RegisterImage; 8 calls, total 0.002 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.70 ms, 0 frames over 1.5x median
+GPU profile: 16.67 ms/frame over 301 frames, 73 labels
+  10.626 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.739 ms/frame   6.8/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.566 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c0fc9fb7bbe4f109 ps c0fc9fb7dde36e11
+   0.482 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.270 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 16e114da5547ec23 ps 16e114da9da4908f
+   0.269 ms/frame   5.8/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.268 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.245 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.243 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.201 ms/frame   5.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.189 ms/frame   1.0/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.144 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.079 ms/frame   1.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.070 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.067 ms/frame   1.6/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.066 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs afcf54aee2d6eeda ps afcf54ae8793e4b3
+   0.062 ms/frame   1.8/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+Draw preparation: 337428 prepared pipelines used, 4588 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 342016 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 243175 hits, 18968 misses; texture sets: 68271 hits, 44216 misses
+  texture set misses: other key 491, generation 389, image check 43336, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 69206 draws/s pipelined, 93 drains/s that waited, stage A waited 15.8%, stage B busy 38.8%
+  drains by reason/s: WaitRegMem=60 (15.7%) rasterizer=33 (0.1%)
+  stage A waits over 0.5%: ProcessGraphics:1270 15.7%
+Render state memo: 248882 hits, 13261 misses; texture sets: 63774 hits, 48461 misses
+  texture set misses: other key 592, generation 702, image check 47167, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 45 in 5 s
+  1 x 0x10df7ea000 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (3 cached; was 0x10df7ad700 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13)
+  1 x 0x10cf569e00 1024x1024 Bc3UnormBlock pitch 1024 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e4f5c300 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13 as texture (sampled): overlap unresolved (8 cached; was 0x10e4fbc900 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13)
+  1 x 0x10dea92600 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (2 cached; was 0x10de291000 4096x208 R32G32B32A32Uint pitch 4096 tile 8)
+  1 x 0x10e74b6d00 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e740a500 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e6dd2100 512x512 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): overlap unresolved (1 cached; was 0x10e6168900 4096x248 R32G32B32A32Uint pitch 4096 tile 8)
+  1 x 0x10e78cd700 64x64 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): overlap unresolved (1 cached; was 0x10e787b600 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+Partial height views: 2 in 5 s
+  1 x 0x10bb1f0000 R8G8B8A8Uint rows 1079-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  1 x 0x10ca118000 R8G8B8A8Uint rows 1079-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 900, completed 900, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 439 programs, 463 permutations read (18.2 ms GPU thread); 461 used, 0 compiled; pipeline keys 0 written, 252 already saved
+GPU profile: 16.66 ms/frame over 300 frames, 95 labels
+  10.364 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.805 ms/frame   7.2/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.757 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.319 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c0fc9fb7bbe4f109 ps c0fc9fb7dde36e11
+   0.317 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.291 ms/frame   6.2/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.265 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.224 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.201 ms/frame   6.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.164 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.148 ms/frame   0.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 16e114da5547ec23 ps 16e114da9da4908f
+   0.133 ms/frame   0.6/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.120 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.116 ms/frame   1.9/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 6bd6064f77985107 ps 6bd6064f26080ea8
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.102 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.092 ms/frame   1.3/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   1.3/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs f69be37a77985107 ps f69be37a6077859a
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.057 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 5.4 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 49 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 9.77 us/draw, 1643 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 6.7% (11/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.4 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 649 calls, CPU submit 0.038 ms, semaphore wait 0.076 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.019 ms, semaphore wait 0.031 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 1170744 calls, total 398.599 ms, max 1.758 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6420 calls, total 348.329 ms, max 2.893 ms
+CPU profile: TextureCache::ResolveReadbacks; 1173407 calls, total 81.822 ms, max 0.097 ms
+CPU profile: BufferCache::EnsureResident; 305885 calls, total 17.168 ms, max 0.009 ms
+CPU profile: BufferCache::SynchronizeMemory; 305885 calls, total 7.363 ms, max 0.007 ms
+CPU profile: TextureCache::RefreshImage; 104149 calls, total 6.209 ms, max 0.017 ms
+CPU profile: TextureCache::FindImage; 9830 calls, total 5.340 ms, max 0.469 ms
+CPU profile: BufferCache::ObtainBufferForImage; 620 calls, total 0.722 ms, max 0.009 ms
+CPU profile: TextureCache::RegisterImage; 45 calls, total 0.008 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.69 ms, 0 frames over 1.5x median
+Draw preparation: 497349 prepared pipelines used, 5435 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 505856 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 253189 hits, 8954 misses; texture sets: 63973 hits, 50996 misses
+  texture set misses: other key 514, generation 157, image check 50325, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 109761 draws/s pipelined, 83 drains/s that waited, stage A waited 15.8%, stage B busy 56.0%
+  drains by reason/s: WaitRegMem=60 (15.7%) rasterizer=23 (0.0%)
+  stage A waits over 0.5%: ProcessGraphics:1270 15.7%
+Render state memo: 253277 hits, 8866 misses; texture sets: 65697 hits, 51682 misses
+  texture set misses: other key 510, generation 336, image check 50836, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 6 in 5 s
+  1 x 0x10e7890100 256x256 Bc1RgbaUnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e72dc100 512x256 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e580cd00 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e78c3d00 128x128 Bc1RgbaUnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d0138e00 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d1a1ba00 8x64 Bc1RgbaUnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+Partial height views: 16 in 5 s
+  8 x 0x10bb1f0000 R8G8B8A8Uint rows 921-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  8 x 0x10ca118000 R8G8B8A8Uint rows 921-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 902, completed 900, demand/budget waits 0, canceled 0, pending 0.51 MiB, peak 0.51 MiB
+Readback byte rule: 301 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 151 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 151 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 443 programs, 467 permutations read (18.3 ms GPU thread); 466 used, 0 compiled; pipeline keys 0 written, 255 already saved
+GPU profile: 16.67 ms/frame over 300 frames, 74 labels
+  10.262 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.001 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.795 ms/frame   7.0/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.422 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.387 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.302 ms/frame   6.0/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.278 ms/frame   0.8/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.262 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.211 ms/frame   6.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.159 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.138 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.134 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c0fc9fb7bbe4f109 ps c0fc9fb7dde36e11
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.104 ms/frame   1.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.054 ms/frame   0.2/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.052 ms/frame   6.0/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.5 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 8 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 7.84 us/draw, 1956 draws/frame, idle 0.2%; blocked: recorder 0.1%, host copies 6.4% (10/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.4 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 563 calls, CPU submit 0.035 ms, semaphore wait 0.075 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.017 ms, semaphore wait 0.026 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 1392306 calls, total 471.374 ms, max 0.152 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6188 calls, total 357.728 ms, max 2.657 ms
+CPU profile: TextureCache::ResolveReadbacks; 1394893 calls, total 96.339 ms, max 0.170 ms
+CPU profile: BufferCache::EnsureResident; 336966 calls, total 18.871 ms, max 0.013 ms
+CPU profile: BufferCache::SynchronizeMemory; 336966 calls, total 8.093 ms, max 0.009 ms
+CPU profile: TextureCache::RefreshImage; 128571 calls, total 6.837 ms, max 0.013 ms
+CPU profile: TextureCache::FindImage; 8910 calls, total 3.390 ms, max 0.040 ms
+CPU profile: BufferCache::ObtainBufferForImage; 606 calls, total 0.716 ms, max 0.003 ms
+CPU profile: TextureCache::RegisterImage; 6 calls, total 0.002 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.69 ms, 0 frames over 1.5x median
+Draw preparation: 579431 prepared pipelines used, 7321 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 587776 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 251510 hits, 10633 misses; texture sets: 56118 hits, 53632 misses
+  texture set misses: other key 589, generation 140, image check 52903, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 119113 draws/s pipelined, 66 drains/s that waited, stage A waited 17.6%, stage B busy 62.1%
+  drains by reason/s: WaitRegMem=60 (17.6%) rasterizer=6 (0.0%)
+  stage A waits over 0.5%: ProcessGraphics:1270 17.6%
+Render state memo: 253778 hits, 8365 misses; texture sets: 41727 hits, 54415 misses
+  texture set misses: other key 452, generation 4, image check 53959, other 0
+  scene proxies sampled directly: 0 bindings
+Pipeline binary cache: 256 hits, 0 compiled, 0 rejected, 0 saved, 0 cache errors (restore 0.020 ms, compile 0.000 ms each)
+Pipeline binaries: 0 shared binaries written, 0 already shared
+Render state memo: 253705 hits, 8438 misses; texture sets: 38395 hits, 54110 misses
+  texture set misses: other key 447, generation 941, image check 52722, other 0
+  scene proxies sampled directly: 0 bindings
+GPU [Render.Vulkan] <Warning> buffer.cpp:469 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1000000000 size=1024 MiB memory_type=5
+Image creates: 19 in 5 s
+  1 x 0x10cf168800 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d5117200 512x32 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d511ee00 512x32 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d05f3000 32x16 Bc3UnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d05f2000 32x16 Bc3UnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+  1 x 0x10cec11800 2048x1024 Bc3UnormBlock pitch 2048 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d02c9600 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d04fa000 128x128 Bc3UnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 900, completed 900, demand/budget waits 0, canceled 0, pending 0.51 MiB, peak 0.51 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 459 programs, 483 permutations read (19.9 ms GPU thread); 482 used, 0 compiled; pipeline keys 0 written, 266 already saved
+GPU profile: 16.67 ms/frame over 300 frames, 89 labels
+   9.567 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.947 ms/frame   8.3/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.655 ms/frame   7.3/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.602 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.358 ms/frame   0.7/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.326 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.263 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.243 ms/frame   1.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.201 ms/frame   5.3/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.151 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 36a1637dcb4c9453 ps 36a1637d8b222cc9
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.119 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.079 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.078 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.069 ms/frame   1.9/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.063 ms/frame   7.3/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs afac5e7a6e5c7684 ps afac5e7ac6781266
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+Frame stats: 60.0 FPS, worst frame 16.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 2.6 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 57 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.51 us/draw, 2348 draws/frame, idle 0.2%; blocked: recorder 0.1%, host copies 8.0% (11/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.6 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 689 calls, CPU submit 0.044 ms, semaphore wait 0.093 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.017 ms, semaphore wait 0.022 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 1661928 calls, total 569.411 ms, max 2.500 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6591 calls, total 442.638 ms, max 3.115 ms
+CPU profile: TextureCache::ResolveReadbacks; 1664548 calls, total 121.732 ms, max 2.497 ms
+CPU profile: BufferCache::EnsureResident; 340431 calls, total 19.644 ms, max 0.013 ms
+CPU profile: BufferCache::SynchronizeMemory; 340431 calls, total 8.345 ms, max 0.010 ms
+CPU profile: TextureCache::RefreshImage; 156442 calls, total 7.922 ms, max 0.071 ms
+CPU profile: TextureCache::FindImage; 10508 calls, total 4.792 ms, max 0.070 ms
+CPU profile: BufferCache::ObtainBufferForImage; 622 calls, total 0.796 ms, max 0.009 ms
+CPU profile: TextureCache::RegisterImage; 20 calls, total 0.007 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.01 ms, p99 16.70 ms, 0 frames over 1.5x median
+Draw preparation: 697446 prepared pipelines used, 8090 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 704512 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 251894 hits, 10249 misses; texture sets: 39446 hits, 47184 misses
+  texture set misses: other key 483, generation 766, image check 45935, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 143904 draws/s pipelined, 65 drains/s that waited, stage A waited 20.0%, stage B busy 73.1%
+  drains by reason/s: WaitRegMem=59 (19.6%) rasterizer=6 (0.3%)
+  stage A waits over 0.5%: ProcessGraphics:1270 19.6%
 int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
 Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
 Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
-Disk shaders: 465 programs, 489 permutations read (52.9 ms GPU thread); 488 used, 2 compiled; pipeline keys 3 written, 262 already saved
-Disk shaders: 475 programs, 500 permutations read (53.3 ms GPU thread); 498 used, 2 compiled; pipeline keys 3 written, 269 already saved
-Disk shaders: 483 programs, 510 permutations read (53.7 ms GPU thread); 507 used, 2 compiled; pipeline keys 3 written, 275 already saved
-Disk shaders: 485 programs, 512 permutations read (53.7 ms GPU thread); 509 used, 2 compiled; pipeline keys 3 written, 277 already saved
-Disk shaders: 502 programs, 531 permutations read (54.5 ms GPU thread); 528 used, 3 compiled; pipeline keys 4 written, 286 already saved
-Disk shaders: 518 programs, 549 permutations read (55.2 ms GPU thread); 547 used, 3 compiled; pipeline keys 5 written, 296 already saved
+Render state memo: 252144 hits, 9999 misses; texture sets: 41733 hits, 45444 misses
+  texture set misses: other key 450, generation 273, image check 44721, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 250607 hits, 11536 misses; texture sets: 43660 hits, 39479 misses
+  texture set misses: other key 470, generation 251, image check 38758, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 8 in 5 s
+  1 x 0x10d13fc000 512x512 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d24cda00 1024x1024 Bc3UnormBlock pitch 1024 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d2c27a00 512x1024 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d1a13400 32x32 Bc3UnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e7e71b00 64x128 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): overlap unresolved (6 cached; was 0x10e7dd4600 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+  1 x 0x10d1a0a600 64x64 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d1a08600 64x64 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d199a000 32x256 Bc3UnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 892, completed 897, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.51 MiB
+Readback byte rule: 298 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 298 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 149 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 149 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 148 copies, 0 CPU accesses while pending
+Disk shaders: 475 programs, 500 permutations read (20.4 ms GPU thread); 499 used, 0 compiled; pipeline keys 0 written, 276 already saved
+GPU profile: 16.77 ms/frame over 298 frames, 84 labels
+   9.188 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.389 ms/frame  12.2/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.918 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.737 ms/frame  11.0/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.523 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.413 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.326 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.260 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.213 ms/frame   5.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.197 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 36a1637dcb4c9453 ps 36a1637d8b222cc9
+   0.158 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.132 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.119 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.100 ms/frame  11.2/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.090 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 18902d33dd356857 ps 18902d33e37b173c
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   3.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 78458896d381d0b6 ps 78458896aae103da
+   0.078 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.076 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.067 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.064 ms/frame   0.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+Frame stats: 59.8 FPS, worst frame 27.2 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 1.3 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 87 pending draws; 299 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.44 us/draw, 2288 draws/frame, idle 0.2%; blocked: recorder 0.1%, host copies 9.0% (15/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.1 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 584 calls, CPU submit 0.038 ms, semaphore wait 0.084 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 299 calls, CPU submit 0.018 ms, semaphore wait 0.027 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 1572283 calls, total 530.968 ms, max 0.847 ms
+CPU profile: TextureCache::ProcessDownloadImages; 7656 calls, total 497.412 ms, max 3.724 ms
+CPU profile: TextureCache::ResolveReadbacks; 1574872 calls, total 110.504 ms, max 0.846 ms
+CPU profile: BufferCache::EnsureResident; 348162 calls, total 20.196 ms, max 0.091 ms
+CPU profile: BufferCache::SynchronizeMemory; 348162 calls, total 8.449 ms, max 0.008 ms
+CPU profile: TextureCache::RefreshImage; 127763 calls, total 6.888 ms, max 0.015 ms
+CPU profile: TextureCache::FindImage; 9175 calls, total 4.107 ms, max 0.097 ms
+CPU profile: BufferCache::ObtainBufferForImage; 603 calls, total 0.749 ms, max 0.007 ms
+CPU profile: TextureCache::RegisterImage; 7 calls, total 0.003 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.97 ms, p99 22.65 ms, 1 frames over 1.5x median
+Draw preparation: 675830 prepared pipelines used, 10250 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 687104 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 138229 draws/s pipelined, 61 drains/s that waited, stage A waited 18.9%, stage B busy 66.4%
+  drains by reason/s: WaitRegMem=43 (13.7%) rasterizer=17 (5.3%)
+  stage A waits over 0.5%: OnSubmit:1487 5.3% ProcessGraphics:1270 13.7%
+Render state memo: 251894 hits, 10249 misses; texture sets: 59814 hits, 42085 misses
+  texture set misses: other key 454, generation 24, image check 41607, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 251582 hits, 10561 misses; texture sets: 51173 hits, 42003 misses
+  texture set misses: other key 438, generation 9, image check 41556, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 896, completed 894, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 298 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 298 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 149 copies, 0 CPU accesses while pending
+Disk shaders: 477 programs, 503 permutations read (20.5 ms GPU thread); 502 used, 0 compiled; pipeline keys 0 written, 278 already saved
+GPU profile: 16.75 ms/frame over 299 frames, 72 labels
+   9.662 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.251 ms/frame  11.1/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   1.189 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.459 ms/frame   9.8/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.431 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.416 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.326 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.259 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.224 ms/frame   0.7/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.218 ms/frame   5.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.131 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.103 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.089 ms/frame  10.1/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.089 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.072 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   3.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 78458896d381d0b6 ps 78458896aae103da
+   0.067 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.062 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 18902d33dd356857 ps 18902d33e37b173c
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+Frame stats: 59.6 FPS, worst frame 29.0 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.3 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 2 pending draws; 299 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 4.24 us/draw, 2193 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 6.2% (14/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 605 calls, CPU submit 0.036 ms, semaphore wait 0.080 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 299 calls, CPU submit 0.023 ms, semaphore wait 0.039 ms, max wait 0.001 ms
+CPU profile: BufferCache::ObtainBuffer; 1338836 calls, total 395.529 ms, max 0.363 ms
+CPU profile: TextureCache::ProcessDownloadImages; 7358 calls, total 349.737 ms, max 3.245 ms
+CPU profile: TextureCache::ResolveReadbacks; 1341505 calls, total 72.244 ms, max 0.225 ms
+CPU profile: BufferCache::EnsureResident; 416531 calls, total 20.457 ms, max 0.009 ms
+CPU profile: BufferCache::SynchronizeMemory; 416531 calls, total 8.686 ms, max 0.007 ms
+CPU profile: TextureCache::RefreshImage; 127228 calls, total 6.706 ms, max 0.016 ms
+CPU profile: TextureCache::FindImage; 7794 calls, total 2.722 ms, max 0.011 ms
+CPU profile: BufferCache::ObtainBufferForImage; 598 calls, total 0.783 ms, max 0.008 ms
+Frame pacing: median 16.67 ms, stddev 2.09 ms, p99 23.59 ms, 2 frames over 1.5x median
+Draw preparation: 643530 prepared pipelines used, 5686 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 649216 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 249846 hits, 12297 misses; texture sets: 48733 hits, 48860 misses
+  texture set misses: other key 582, generation 9, image check 48269, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 124252 draws/s pipelined, 60 drains/s that waited, stage A waited 16.0%, stage B busy 50.7%
+  drains by reason/s: rasterizer=60 (16.0%)
+  stage A waits over 0.5%: OnSubmit:1487 16.0%
+Render state memo: 250784 hits, 11359 misses; texture sets: 54168 hits, 46267 misses
+  texture set misses: other key 524, generation 4, image check 45739, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 894, completed 894, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 298 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 298 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 149 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 149 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 149 copies, 0 CPU accesses while pending
+Disk shaders: 483 programs, 510 permutations read (20.8 ms GPU thread); 508 used, 0 compiled; pipeline keys 0 written, 281 already saved
+GPU profile: 16.78 ms/frame over 299 frames, 72 labels
+  10.236 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.145 ms/frame  10.3/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   1.018 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.445 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.370 ms/frame   8.6/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.358 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.326 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.257 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.216 ms/frame   0.8/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.178 ms/frame   5.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.135 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.134 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.103 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.082 ms/frame   9.3/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.078 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.067 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.066 ms/frame   2.0/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.054 ms/frame   3.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 78458896d381d0b6 ps 78458896aae103da
+   0.047 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+Frame stats: 59.6 FPS, worst frame 32.5 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 35.4 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 3 pending draws; 298 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 4.54 us/draw, 1862 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 4.4% (13/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 612 calls, CPU submit 0.038 ms, semaphore wait 0.080 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 298 calls, CPU submit 0.029 ms, semaphore wait 0.043 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 1070364 calls, total 352.399 ms, max 0.260 ms
+CPU profile: TextureCache::ProcessDownloadImages; 7086 calls, total 263.521 ms, max 2.294 ms
+CPU profile: TextureCache::ResolveReadbacks; 1073056 calls, total 61.790 ms, max 0.258 ms
+CPU profile: BufferCache::EnsureResident; 364227 calls, total 19.264 ms, max 0.009 ms
+CPU profile: BufferCache::SynchronizeMemory; 364227 calls, total 8.178 ms, max 0.010 ms
+CPU profile: TextureCache::RefreshImage; 112513 calls, total 6.777 ms, max 0.016 ms
+CPU profile: TextureCache::FindImage; 7770 calls, total 2.729 ms, max 0.013 ms
+CPU profile: BufferCache::ObtainBufferForImage; 596 calls, total 0.821 ms, max 0.009 ms
+Frame pacing: median 16.68 ms, stddev 1.91 ms, p99 22.67 ms, 2 frames over 1.5x median
+Draw preparation: 554808 prepared pipelines used, 200 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 555008 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 248962 hits, 13181 misses; texture sets: 49677 hits, 44337 misses
+  texture set misses: other key 592, generation 0, image check 43745, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 113458 draws/s pipelined, 60 drains/s that waited, stage A waited 18.2%, stage B busy 47.7%
+  drains by reason/s: rasterizer=60 (18.2%)
+  stage A waits over 0.5%: OnSubmit:1487 18.2%
+Stall: 48.2 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 0.8 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 0.1 ms
+       GPU thread on CPU 19.0 ms; 1 images registered, 0.1 MB image uploads, 0.0 MB buffer uploads
+       2503 draws, 2 dispatches, 61 submissions; GPU thread user 13.7 ms, kernel 9.0 ms, 4 preempted, 14 waits
+       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 0.0, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 0 (process 889), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Render state memo: 252289 hits, 9854 misses; texture sets: 79268 hits, 41504 misses
+  texture set misses: other key 520, generation 1367, image check 39617, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 67 in 5 s
+  1 x 0x10e78b4300 128x128 Bc3UnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+  1 x 0x11513fe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151200000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x11517fe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151600000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151bfe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151a00000 1920x1080 R8Unorm pitch 1920 tile 8 as texture (sampled): nothing cached
+  1 x 0x1151ffe000 960x540 R8G8Unorm pitch 960 tile 8 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 842, completed 844, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 7.91 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 4 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 301 copies, 0 CPU accesses while pending
+Readback image 0x113e1f0000: 1920x1080, 32 bits, R8G8B8A8Unorm, 135 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 82 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 82 copies, 0 CPU accesses while pending
+Disk shaders: 503 programs, 532 permutations read (21.4 ms GPU thread); 530 used, 0 compiled; pipeline keys 1 written, 292 already saved
+GPU profile: 16.65 ms/frame over 300 frames, 93 labels
+  12.202 ms/frame   2.5/frame  (between submissions: GPU idle)
+   0.717 ms/frame   0.5/frame  image download R8G8B8A8Unorm 1920x1080
+   0.617 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.489 ms/frame   4.4/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.236 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.178 ms/frame   3.8/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.176 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.139 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.124 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.103 ms/frame   3.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.102 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.102 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.096 ms/frame   0.2/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.083 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.080 ms/frame   0.2/frame  image upload R8Unorm 1920x1080
+   0.079 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 389ff359a6600ae9 ps 389ff35920ae10eb
+   0.074 ms/frame   1.1/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.072 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.063 ms/frame   1.7/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 4add57aa8b1a1fbc ps 4add57aa5eec8eb1
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.047 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.047 ms/frame   0.3/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 18902d33dd356857 ps 18902d33e37b173c
+   0.042 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.040 ms/frame   0.2/frame  image upload R8G8Unorm 960x540
+   0.038 ms/frame   0.5/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.037 ms/frame   0.5/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.034 ms/frame   3.8/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.032 ms/frame   0.5/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.032 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+Frame stats: 60.0 FPS, worst frame 48.2 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 163.6 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 54 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 5.07 us/draw, 1182 draws/frame, idle 0.6%; blocked: recorder 0.1%, host copies 3.6% (7/frame), copy threads 0.1%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 23.4 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 686 calls, CPU submit 0.046 ms, semaphore wait 0.067 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.044 ms, semaphore wait 0.055 ms, max wait 0.007 ms
+CPU profile: TextureCache::ProcessDownloadImages; 4897 calls, total 365.746 ms, max 3.132 ms
+CPU profile: BufferCache::ObtainBuffer; 701606 calls, total 209.126 ms, max 0.075 ms
+CPU profile: TextureCache::ResolveReadbacks; 703880 calls, total 38.799 ms, max 0.196 ms
+CPU profile: BufferCache::EnsureResident; 212644 calls, total 10.811 ms, max 0.008 ms
+CPU profile: TextureCache::RefreshImage; 64336 calls, total 7.824 ms, max 0.031 ms
+CPU profile: TextureCache::FindImage; 7659 calls, total 6.158 ms, max 0.137 ms
+CPU profile: BufferCache::SynchronizeMemory; 212644 calls, total 4.619 ms, max 0.012 ms
+CPU profile: BufferCache::ObtainBufferForImage; 615 calls, total 1.768 ms, max 0.021 ms
+CPU profile: TextureCache::RegisterImage; 67 calls, total 0.033 ms, max 0.001 ms
+Frame pacing: median 16.66 ms, stddev 2.07 ms, p99 21.30 ms, 1 frames over 1.5x median
+Draw preparation: 358580 prepared pipelines used, 1868 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 362496 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 84103 draws/s pipelined, 60 drains/s that waited, stage A waited 16.2%, stage B busy 38.1%
+  drains by reason/s: rasterizer=60 (16.2%)
+  stage A waits over 0.5%: OnSubmit:1487 16.2%
+Render state memo: 256028 hits, 6115 misses; texture sets: 100043 hits, 37703 misses
+  texture set misses: other key 376, generation 11, image check 37316, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 255474 hits, 6669 misses; texture sets: 98077 hits, 35074 misses
+  texture set misses: other key 375, generation 156, image check 34543, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 255036 hits, 7107 misses; texture sets: 97380 hits, 31596 misses
+  texture set misses: other key 366, generation 550, image check 30680, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 19 in 5 s
+  1 x 0x10eb038f00 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10eb166d00 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): overlap unresolved (2 cached; was 0x10ea8eaa00 4096x208 R32G32B32A32Uint pitch 4096 tile 8)
+  1 x 0x10ead32300 512x512 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e8921b00 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (12 cached; was 0x10e8886600 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+  1 x 0x10e8e77f00 2048x2048 Bc1RgbaUnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (6 cached; was 0x10e8e8a800 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+  1 x 0x10e7e75300 2048x2048 Bc3UnormBlock pitch 2048 tile 13 as texture (sampled): overlap unresolved (7 cached; was 0x10e7e7f800 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+  1 x 0x10eafe3300 1024x512 Bc1RgbaUnormBlock pitch 1024 tile 13 as texture (sampled): nothing cached
+  1 x 0x10ea72cf00 1024x512 Bc3UnormBlock pitch 1024 tile 13 as texture (sampled): overlap unresolved (4 cached; was 0x10ea69cc00 1024x1024 Bc1RgbaUnormBlock pitch 1024 tile 13)
+Partial height views: 0 in 5 s
+Readback profile: queued 1111, completed 1104, demand/budget waits 0, canceled 0, pending 0.51 MiB, peak 0.51 MiB
+Readback byte rule: 277 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 277 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 139 copies, 0 CPU accesses while pending
+Readback image 0x10ce91bc00: 8x8, 32 bits, R8G8B8A8Unorm, 139 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 139 copies, 0 CPU accesses while pending
+Disk shaders: 519 programs, 550 permutations read (22.2 ms GPU thread); 548 used, 0 compiled; pipeline keys 1 written, 301 already saved
+GPU profile: 18.06 ms/frame over 276 frames, 79 labels
+  11.926 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.271 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.929 ms/frame   8.4/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.576 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.376 ms/frame   6.7/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.264 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.225 ms/frame   7.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.211 ms/frame   0.5/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.206 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.135 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.102 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.102 ms/frame   0.2/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 36a1637dcb4c9453 ps 36a1637d8b222cc9
+   0.087 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   1.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.070 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.067 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.064 ms/frame   7.4/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.051 ms/frame   0.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.048 ms/frame   1.6/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.045 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+   0.038 ms/frame   0.1/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 71f89d932abf2a24 ps 71f89d938b222cc9
+Frame stats: 55.2 FPS, worst frame 33.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 38.7 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 22 pending draws; 277 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 5.24 us/draw, 2894 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 5.3% (13/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.2 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 670 calls, CPU submit 0.036 ms, semaphore wait 0.071 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 277 calls, CPU submit 0.020 ms, semaphore wait 0.028 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 2957489 calls, total 802.997 ms, max 1.770 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6346 calls, total 273.802 ms, max 3.280 ms
+CPU profile: TextureCache::ResolveReadbacks; 2959866 calls, total 182.242 ms, max 1.055 ms
+CPU profile: BufferCache::EnsureResident; 415653 calls, total 23.158 ms, max 1.766 ms
+CPU profile: BufferCache::SynchronizeMemory; 415653 calls, total 9.165 ms, max 0.010 ms
+CPU profile: TextureCache::RefreshImage; 116381 calls, total 6.075 ms, max 0.018 ms
+CPU profile: TextureCache::FindImage; 7493 calls, total 3.637 ms, max 0.172 ms
+CPU profile: BufferCache::ObtainBufferForImage; 577 calls, total 0.683 ms, max 0.011 ms
+CPU profile: TextureCache::RegisterImage; 23 calls, total 0.004 ms, max 0.000 ms
+Frame pacing: median 16.88 ms, stddev 3.24 ms, p99 29.71 ms, 12 frames over 1.5x median
+Draw preparation: 798530 prepared pipelines used, 3262 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 803840 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 160019 draws/s pipelined, 53 drains/s that waited, stage A waited 12.2%, stage B busy 83.9%
+  drains by reason/s: rasterizer=53 (12.2%)
+  stage A waits over 0.5%: OnSubmit:1487 12.2%
+Render state memo: 256421 hits, 5722 misses; texture sets: 112793 hits, 20266 misses
+  texture set misses: other key 300, generation 172, image check 19794, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 257354 hits, 4789 misses; texture sets: 111399 hits, 25485 misses
+  texture set misses: other key 256, generation 9, image check 25220, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 255601 hits, 6542 misses; texture sets: 94525 hits, 25673 misses
+  texture set misses: other key 316, generation 0, image check 25357, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 4 in 5 s
+  1 x 0x10e6c22d00 512x512 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e7666100 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e74e1f00 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10e7332b00 512x512 Bc1RgbaUnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 858, completed 863, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 223 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 223 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 112 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 112 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 111 copies, 0 CPU accesses while pending
+Disk shaders: 519 programs, 550 permutations read (22.2 ms GPU thread); 549 used, 0 compiled; pipeline keys 1 written, 303 already saved
+GPU profile: 22.35 ms/frame over 224 frames, 66 labels
+  15.384 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.106 ms/frame  10.1/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.748 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.723 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.499 ms/frame   0.9/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 71f89d932abf2a24 ps 71f89d938b222cc9
+   0.490 ms/frame   8.8/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.474 ms/frame   0.3/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3e8ae3f5a3a4414c ps 3e8ae3f5f3186ce0
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.272 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.250 ms/frame   9.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.233 ms/frame   0.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.143 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.119 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs cf98a31ff507230e ps cf98a31fa33e525c
+   0.090 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.087 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.085 ms/frame   0.1/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.081 ms/frame   9.1/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.078 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.070 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.068 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.068 ms/frame   1.9/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.059 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+Frame stats: 44.7 FPS, worst frame 34.9 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 224 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.11 us/draw, 3614 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 4.9% (15/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 419 calls, CPU submit 0.026 ms, semaphore wait 0.056 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 224 calls, CPU submit 0.015 ms, semaphore wait 0.022 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 3932969 calls, total 1071.526 ms, max 1.611 ms
+CPU profile: TextureCache::ResolveReadbacks; 3934864 calls, total 250.309 ms, max 0.769 ms
+CPU profile: TextureCache::ProcessDownloadImages; 5471 calls, total 245.542 ms, max 3.125 ms
+CPU profile: BufferCache::EnsureResident; 408839 calls, total 22.226 ms, max 0.024 ms
+CPU profile: BufferCache::SynchronizeMemory; 408839 calls, total 9.502 ms, max 0.009 ms
+CPU profile: TextureCache::RefreshImage; 86646 calls, total 4.692 ms, max 0.011 ms
+CPU profile: TextureCache::FindImage; 4848 calls, total 1.825 ms, max 0.005 ms
+CPU profile: BufferCache::ObtainBufferForImage; 448 calls, total 0.496 ms, max 0.004 ms
+Frame pacing: median 21.73 ms, stddev 4.32 ms, p99 33.31 ms, 7 frames over 1.5x median
+Draw preparation: 801319 prepared pipelines used, 4569 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 805888 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 161540 draws/s pipelined, 46 drains/s that waited, stage A waited 11.0%, stage B busy 94.8%
+  drains by reason/s: rasterizer=46 (11.0%)
+  stage A waits over 0.5%: OnSubmit:1487 11.0%
+Render state memo: 255024 hits, 7119 misses; texture sets: 74349 hits, 33329 misses
+  texture set misses: other key 337, generation 1, image check 32991, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 254450 hits, 7693 misses; texture sets: 63925 hits, 41264 misses
+  texture set misses: other key 403, generation 6, image check 40855, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 254708 hits, 7435 misses; texture sets: 68436 hits, 51792 misses
+  texture set misses: other key 457, generation 5, image check 51330, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 0 in 5 s
+Partial height views: 0 in 5 s
+Readback profile: queued 874, completed 873, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 291 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 292 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 146 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 146 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 145 copies, 0 CPU accesses while pending
+GPU profile: 17.17 ms/frame over 292 frames, 60 labels
+  10.840 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.252 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.986 ms/frame   8.8/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.515 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.414 ms/frame   7.4/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.328 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.265 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.248 ms/frame   7.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.187 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.158 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.157 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.149 ms/frame   0.3/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ba9e2fbfda9193be ps ba9e2fbfe36df390
+   0.142 ms/frame   0.4/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.132 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.095 ms/frame   0.2/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 36a1637dcb4c9453 ps 36a1637d8b222cc9
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.087 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.084 ms/frame   1.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.070 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.069 ms/frame   7.8/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+   0.029 ms/frame   1.3/frame  pass 1920x1080 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+Frame stats: 58.3 FPS, worst frame 26.5 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 292 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.57 us/draw, 2566 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 7.3% (14/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 672 calls, CPU submit 0.038 ms, semaphore wait 0.089 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 292 calls, CPU submit 0.020 ms, semaphore wait 0.021 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 3574841 calls, total 933.138 ms, max 0.327 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6518 calls, total 349.630 ms, max 3.092 ms
+CPU profile: TextureCache::ResolveReadbacks; 3577332 calls, total 207.249 ms, max 0.326 ms
+CPU profile: BufferCache::EnsureResident; 460194 calls, total 23.725 ms, max 0.013 ms
+CPU profile: BufferCache::SynchronizeMemory; 460194 calls, total 10.326 ms, max 0.009 ms
+CPU profile: TextureCache::RefreshImage; 139800 calls, total 6.497 ms, max 0.011 ms
+CPU profile: TextureCache::FindImage; 6286 calls, total 2.390 ms, max 0.022 ms
+CPU profile: BufferCache::ObtainBufferForImage; 586 calls, total 0.699 ms, max 0.003 ms
+Frame pacing: median 16.67 ms, stddev 2.13 ms, p99 25.16 ms, 3 frames over 1.5x median
+Draw preparation: 744580 prepared pipelines used, 3964 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 747520 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 147310 draws/s pipelined, 84 drains/s that waited, stage A waited 12.1%, stage B busy 84.4%
+  drains by reason/s: WaitRegMem=40 (8.3%) rasterizer=45 (3.8%)
+  stage A waits over 0.5%: ProcessGraphics:1270 8.3% OnSubmit:1487 3.8%
+Render state memo: 255304 hits, 6839 misses; texture sets: 72258 hits, 54868 misses
+  texture set misses: other key 454, generation 135, image check 54279, other 0
+  scene proxies sampled directly: 0 bindings
 int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
 Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
 Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
-Disk shaders: 520 programs, 552 permutations read (55.3 ms GPU thread); 552 used, 26 compiled; pipeline keys 16 written, 300 already saved
-Disk shaders: 520 programs, 552 permutations read (55.3 ms GPU thread); 552 used, 34 compiled; pipeline keys 20 written, 300 already saved
-Disk shaders: 532 programs, 564 permutations read (55.5 ms GPU thread); 564 used, 34 compiled; pipeline keys 20 written, 306 already saved
+Render state memo: 254260 hits, 7883 misses; texture sets: 84650 hits, 49766 misses
+  texture set misses: other key 520, generation 6, image check 49240, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 1 in 5 s
+  1 x 0x10d0270600 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 896, completed 897, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 299 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 298 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 149 copies, 0 CPU accesses while pending
+GPU profile: 16.74 ms/frame over 299 frames, 65 labels
+  11.067 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.044 ms/frame   0.8/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.680 ms/frame   6.0/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.499 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.351 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.329 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.261 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.246 ms/frame   0.6/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs 36a1637dcb4c9453 ps 36a1637d8b222cc9
+   0.242 ms/frame   5.0/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.194 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.189 ms/frame   5.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.136 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.132 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.124 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.087 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.082 ms/frame   1.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.071 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.044 ms/frame   5.0/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.043 ms/frame   2.0/frame  pass 120x67 [R8G8B8A8Srgb ] depth - vs d14fe62a9987a1e7 ps d14fe62abe43d0aa
+   0.040 ms/frame   0.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ba9e2fbfda9193be ps ba9e2fbfe36df390
+   0.027 ms/frame   1.0/frame  image upload R8G8B8A8Unorm 32x32
+   0.026 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs d19858a29987a1e7 ps d19858a2525ec988
+Frame stats: 59.8 FPS, worst frame 22.8 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 7.33 us/draw, 2247 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 5.6% (11/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: buffer.cpp:634; 677 calls, CPU submit 0.040 ms, semaphore wait 0.089 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.019 ms, semaphore wait 0.021 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 3295034 calls, total 881.333 ms, max 0.588 ms
+CPU profile: TextureCache::ProcessDownloadImages; 5831 calls, total 292.209 ms, max 2.253 ms
+CPU profile: TextureCache::ResolveReadbacks; 3297593 calls, total 197.276 ms, max 0.587 ms
+CPU profile: BufferCache::EnsureResident; 412090 calls, total 21.940 ms, max 0.008 ms
+CPU profile: BufferCache::SynchronizeMemory; 412090 calls, total 9.446 ms, max 0.008 ms
+CPU profile: TextureCache::RefreshImage; 144345 calls, total 6.813 ms, max 0.014 ms
+CPU profile: TextureCache::FindImage; 6898 calls, total 2.700 ms, max 0.052 ms
+CPU profile: BufferCache::ObtainBufferForImage; 600 calls, total 0.741 ms, max 0.007 ms
+CPU profile: TextureCache::RegisterImage; 2 calls, total 0.001 ms, max 0.000 ms
+Frame pacing: median 16.67 ms, stddev 0.85 ms, p99 19.98 ms, 0 frames over 1.5x median
+Draw preparation: 673281 prepared pipelines used, 2559 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 675840 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Render state memo: 256011 hits, 6132 misses; texture sets: 78084 hits, 50752 misses
+  texture set misses: other key 386, generation 210, image check 50156, other 0
+  scene proxies sampled directly: 0 bindings
+Draw pipe: 138152 draws/s pipelined, 83 drains/s that waited, stage A waited 12.6%, stage B busy 83.4%
+  drains by reason/s: WaitRegMem=36 (7.2%) rasterizer=47 (5.4%)
+  stage A waits over 0.5%: ProcessGraphics:1270 7.2% OnSubmit:1487 5.4%
+Render state memo: 255279 hits, 6864 misses; texture sets: 77908 hits, 54365 misses
+  texture set misses: other key 477, generation 6105, image check 47783, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 254282 hits, 7861 misses; texture sets: 76458 hits, 51296 misses
+  texture set misses: other key 371, generation 35, image check 50890, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 73 in 5 s
+  1 x 0x10d517f400 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d4d7ca00 512x512 Bc3UnormBlock pitch 512 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d5192000 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d5134400 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d51bf800 32x128 Bc1RgbaUnormBlock pitch 32 tile 13 as texture (sampled): overlap unresolved (1 cached; was 0x10d51b8800 1024x1024 Bc3UnormBlock pitch 1024 tile 13)
+  1 x 0x10d5137600 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d518ee00 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d5150600 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+Partial height views: 654 in 5 s
+  327 x 0x10bb1f0000 R8G8B8A8Uint rows 105-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  327 x 0x10ca118000 R8G8B8A8Uint rows 105-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 795, completed 795, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 265 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 265 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 133 copies, 0 CPU accesses while pending
+Readback image 0x1139269800: 64x32, 64 bits, R16G16B16A16Sfloat, 133 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 132 copies, 0 CPU accesses while pending
+Disk shaders: 519 programs, 550 permutations read (22.2 ms GPU thread); 549 used, 13 compiled; pipeline keys 8 written, 303 already saved
+GPU profile: 18.88 ms/frame over 266 frames, 93 labels
+  11.526 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.357 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.771 ms/frame   6.9/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.648 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.401 ms/frame   5.4/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.400 ms/frame   0.7/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.328 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.260 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.222 ms/frame   0.6/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.196 ms/frame   5.9/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.195 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30e354c9bbe4f109 ps 30e354c9fa8dbe71
+   0.159 ms/frame   1.1/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.140 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.132 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.130 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.070 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.069 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   0.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 30cea6fbbdf2186d ps 30cea6fbbba4f532
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.057 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+Frame stats: 52.9 FPS, worst frame 27.5 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 18.7 ms, workers 80.9 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 19.1 ms, 107 pending draws; 265 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.58 us/draw, 2810 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 6.7% (14/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.1 ms, compile 0.3 ms; pools retained 2, reused 11
+Wait profile: buffer.cpp:634; 614 calls, CPU submit 0.036 ms, semaphore wait 0.082 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 265 calls, CPU submit 0.017 ms, semaphore wait 0.019 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 3575572 calls, total 967.411 ms, max 0.856 ms
+CPU profile: TextureCache::ProcessDownloadImages; 5961 calls, total 270.191 ms, max 2.467 ms
+CPU profile: TextureCache::ResolveReadbacks; 3577950 calls, total 219.171 ms, max 1.065 ms
+CPU profile: BufferCache::EnsureResident; 402157 calls, total 22.548 ms, max 0.304 ms
+CPU profile: BufferCache::SynchronizeMemory; 402157 calls, total 9.433 ms, max 0.013 ms
+CPU profile: TextureCache::FindImage; 18290 calls, total 8.935 ms, max 0.062 ms
+CPU profile: TextureCache::RefreshImage; 155328 calls, total 7.006 ms, max 0.014 ms
+CPU profile: BufferCache::ObtainBufferForImage; 604 calls, total 0.675 ms, max 0.002 ms
+CPU profile: TextureCache::RegisterImage; 72 calls, total 0.027 ms, max 0.001 ms
+Frame pacing: median 17.85 ms, stddev 3.04 ms, p99 26.29 ms, 1 frames over 1.5x median
+Draw preparation: 736441 prepared pipelines used, 3911 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 740352 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 145291 draws/s pipelined, 67 drains/s that waited, stage A waited 14.9%, stage B busy 88.9%
+  drains by reason/s: WaitRegMem=18 (3.7%) rasterizer=49 (11.2%)
+  stage A waits over 0.5%: ProcessGraphics:1270 3.7% OnSubmit:1487 11.2%
+Render state memo: 252686 hits, 9457 misses; texture sets: 63026 hits, 50768 misses
+  texture set misses: other key 488, generation 3, image check 50277, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 252775 hits, 9368 misses; texture sets: 79107 hits, 50771 misses
+  texture set misses: other key 478, generation 257, image check 50036, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 3 in 5 s
+  1 x 0x10d51bb000 32x128 Bc1RgbaUnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d5172c00 64x256 Bc1RgbaUnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d51be600 32x128 Bc1RgbaUnormBlock pitch 32 tile 13 as texture (sampled): nothing cached
+Partial height views: 68 in 5 s
+  34 x 0x10bb1f0000 R8G8B8A8Uint rows 755-1079 as texture, on 1920x1080 R8G8B8A8Srgb
+  34 x 0x10ca118000 R8G8B8A8Uint rows 755-1079 as storage, on 1920x1080 R8G8B8A8Unorm
+Readback profile: queued 901, completed 900, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 301 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 519 programs, 550 permutations read (22.2 ms GPU thread); 549 used, 15 compiled; pipeline keys 9 written, 303 already saved
+Render state memo: 252307 hits, 9836 misses; texture sets: 80836 hits, 51422 misses
+  texture set misses: other key 488, generation 5, image check 50929, other 0
+  scene proxies sampled directly: 0 bindings
+GPU profile: 16.64 ms/frame over 300 frames, 79 labels
+   9.819 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.117 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.802 ms/frame   7.1/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.469 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.449 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.328 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.285 ms/frame   6.1/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.261 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.259 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.251 ms/frame   0.7/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs aed40011eb5259f3 ps aed40011d135bdf8
+   0.209 ms/frame   6.1/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.132 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.120 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.118 ms/frame   0.3/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.079 ms/frame   1.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.070 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.070 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.067 ms/frame   1.2/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 16e114da5547ec23 ps 16e114da9da4908f
+   0.061 ms/frame   0.4/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 18902d33dd356857 ps 18902d33e37b173c
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.057 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+Frame stats: 60.0 FPS, worst frame 16.9 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 3.9 ms, workers 18.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 4.0 ms, 4 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 7.51 us/draw, 2175 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 6.4% (13/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 2, reused 2
+Wait profile: buffer.cpp:634; 676 calls, CPU submit 0.043 ms, semaphore wait 0.099 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.019 ms, semaphore wait 0.023 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 3137140 calls, total 871.634 ms, max 0.870 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6565 calls, total 314.639 ms, max 2.756 ms
+CPU profile: TextureCache::ResolveReadbacks; 3139666 calls, total 195.188 ms, max 0.869 ms
+CPU profile: BufferCache::EnsureResident; 405717 calls, total 22.389 ms, max 0.008 ms
+CPU profile: BufferCache::SynchronizeMemory; 405717 calls, total 9.601 ms, max 0.018 ms
+CPU profile: TextureCache::RefreshImage; 140619 calls, total 6.907 ms, max 0.060 ms
+CPU profile: TextureCache::FindImage; 8591 calls, total 3.805 ms, max 0.668 ms
+CPU profile: BufferCache::ObtainBufferForImage; 605 calls, total 0.744 ms, max 0.007 ms
+CPU profile: TextureCache::RegisterImage; 3 calls, total 0.002 ms, max 0.001 ms
+Frame pacing: median 16.67 ms, stddev 0.02 ms, p99 16.71 ms, 0 frames over 1.5x median
+Draw preparation: 650203 prepared pipelines used, 3109 not (4 workers, 0 scanner rebases)
+Texture helper: 0 binds in parallel, 0 partly, 654336 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Draw pipe: 131591 draws/s pipelined, 93 drains/s that waited, stage A waited 12.7%, stage B busy 81.9%
+  drains by reason/s: WaitRegMem=49 (10.5%) rasterizer=44 (2.1%)
+  stage A waits over 0.5%: OnSubmit:1487 2.1% ProcessGraphics:1270 10.5%
+Render state memo: 251746 hits, 10397 misses; texture sets: 65850 hits, 48710 misses
+  texture set misses: other key 544, generation 4, image check 48162, other 0
+  scene proxies sampled directly: 0 bindings
+Render state memo: 252493 hits, 9650 misses; texture sets: 82260 hits, 52863 misses
+  texture set misses: other key 498, generation 463, image check 51902, other 0
+  scene proxies sampled directly: 0 bindings
+Image creates: 6 in 5 s
+  1 x 0x10d19cf000 128x128 Bc1RgbaUnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d1865e00 256x256 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d0da2600 2048x1024 Bc3UnormBlock pitch 2048 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d19eb600 64x64 Bc3UnormBlock pitch 64 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d19f9a00 128x64 Bc1RgbaUnormBlock pitch 128 tile 13 as texture (sampled): nothing cached
+  1 x 0x10d18e2600 256x128 Bc3UnormBlock pitch 256 tile 13 as texture (sampled): nothing cached
+Partial height views: 0 in 5 s
+Readback profile: queued 900, completed 900, demand/budget waits 0, canceled 0, pending 0.25 MiB, peak 0.51 MiB
+Readback byte rule: 300 CPU writes went on without waiting
+Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
+Readback image 0x10b9a02c00: 1x1, 32 bits, R16G16Sfloat, 300 copies, 0 CPU accesses while pending
+Readback image 0x10ce91b000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Readback image 0x11392a9800: 64x32, 64 bits, R16G16B16A16Sfloat, 150 copies, 0 CPU accesses while pending
+Readback image 0x10ce8d0000: 8x8, 32 bits, R8G8B8A8Unorm, 150 copies, 0 CPU accesses while pending
+Disk shaders: 535 programs, 566 permutations read (22.6 ms GPU thread); 565 used, 15 compiled; pipeline keys 9 written, 312 already saved
+GPU profile: 16.68 ms/frame over 300 frames, 81 labels
+  10.609 ms/frame   2.0/frame  (between submissions: GPU idle)
+   1.104 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 29f62844a3a4414c ps 29f628441ca2abe1
+   0.835 ms/frame   7.4/frame  pass 16384x16384 [] depth - vs ccdebd802401e5ac ps 0000000000000000
+   0.386 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth D32SfloatS8Uint vs 29966d1b47a9adb1 ps 29966d1be34790b4
+   0.335 ms/frame   1.0/frame  pass 1920x1080 [- ] depth D32SfloatS8Uint vs e05348402abf2a24 ps e05348407be71dfa
+   0.327 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Unorm ] depth - vs 107d87f956453c3e ps 107d87f9d56574cf
+   0.281 ms/frame   2.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 1b4f84d156d7530b ps 1b4f84d1cc5f5f9e
+   0.259 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth - vs 475a41468b1a1fbc ps 475a4146e3a74097
+   0.248 ms/frame   6.4/frame  pass 2048x2048 [- ] depth D32SfloatS8Uint vs a80c854a2e2637ea ps a80c854a850abe7d
+   0.200 ms/frame   6.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 3af97853d381d0b6 ps 3af97853811d0c07
+   0.173 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs ce64e619bb88937e ps ce64e619935588a2
+   0.141 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 40e116e7ed6d92cd ps 40e116e7f687e753
+   0.133 ms/frame   2.0/frame  dispatch cs 40e31a6e74201e68 (8x4x1 groups)
+   0.125 ms/frame   1.0/frame  pass 1920x1080 [R32Sfloat ] depth D32SfloatS8Uint vs 782d705b3a537165 ps 782d705bc1c01219
+   0.114 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs c2dd92cad56cfc0c ps c2dd92cac6b0e494
+   0.104 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 94f82d5575f4333a ps 94f82d5549b0d549
+   0.087 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 0c20eded9987a1e7 ps 0c20ededc9e7c40c
+   0.078 ms/frame   1.3/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs a8c2265f3167b1ca ps a8c2265fd27a6203
+   0.071 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.071 ms/frame   1.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs 2bc9925f9987a1e7 ps 2bc9925fbe43d0aa
+   0.060 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 88d2f7e39987a1e7 ps 88d2f7e30439fa1b
+   0.058 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+   0.058 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs abd418f256453c3e ps abd418f2b4587d5d
+   0.057 ms/frame   2.0/frame  pass 480x270 [R8G8B8A8Srgb ] depth - vs add59d26ffeb3bf4 ps add59d26c4ddc295
+   0.056 ms/frame   6.4/frame  pass 2048x2048 [] depth D32SfloatS8Uint vs ccdebd802401e5ac ps 0000000000000000
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 394ef85f9987a1e7 ps 394ef85fcecf26dd
+   0.056 ms/frame   1.0/frame  pass 960x540 [R8G8B8A8Srgb ] depth - vs 57690dcb9987a1e7 ps 57690dcbf9812259
+   0.055 ms/frame   2.0/frame  pass 1920x1080 [R16G16Sfloat ] depth - vs 29980d635087a0e7 ps 29980d63bb67768a
+   0.050 ms/frame   0.7/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 76b792f910b611ad ps 76b792f919129393
+   0.048 ms/frame   0.4/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth D32SfloatS8Uint vs 01d0aeb5a6600ae9 ps 01d0aeb5a8c85f65
+Frame stats: 60.0 FPS, worst frame 19.6 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 11.8 ms, sync wait 0.0 ms, snapshots 0.1 ms, GPU capture wait 0.0 ms, 66 pending draws; 300 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 6.45 us/draw, 2048 draws/frame, idle 0.0%; blocked: recorder 0.1%, host copies 5.3% (12/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.1 ms; pools retained 2, reused 0
+Wait profile: buffer.cpp:634; 675 calls, CPU submit 0.039 ms, semaphore wait 0.080 ms, max wait 0.001 ms
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.021 ms, semaphore wait 0.033 ms, max wait 0.000 ms
+CPU profile: BufferCache::ObtainBuffer; 2930991 calls, total 699.095 ms, max 0.355 ms
+CPU profile: TextureCache::ProcessDownloadImages; 6012 calls, total 264.854 ms, max 2.556 ms
+CPU profile: TextureCache::ResolveReadbacks; 2933600 calls, total 150.611 ms, max 0.192 ms
+CPU profile: BufferCache::EnsureResident; 396315 calls, total 19.316 ms, max 0.060 ms
+CPU profile: BufferCache::SynchronizeMemory; 396315 calls, total 8.462 ms, max 0.008 ms
+CPU profile: TextureCache::RefreshImage; 132672 calls, total 6.405 ms, max 0.013 ms
+CPU profile: TextureCache::FindImage; 8537 calls, total 2.888 ms, max 0.046 ms
+CPU profile: BufferCache::ObtainBufferForImage; 604 calls, total 0.723 ms, max 0.007 ms
+CPU profile: TextureCache::RegisterImage; 6 calls, total 0.002 ms, max 0.000 ms
+Frame pacing: median 16.67 ms, stddev 0.24 ms, p99 16.76 ms, 0 frames over 1.5x median
 Pause menu: Exit to Desktop
 
 — 游戏已退出（代码 0）—
