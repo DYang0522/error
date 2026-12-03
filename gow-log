@@ -12,7 +12,7 @@ Patches: CUSA01740 01.02, eboot.bin sha256 6e72330e9092e5164049b865e5568f2d45090
 Patches: CUSA01740; 7 writes from ['Bug Fix - Texture Corruption Fix', 'Skip Any Video With X Button', 'Bug Fix - Startup Black Screen', 'Engine Floor - 25 FPS', 'Frame Rate Patch - 240 FPS']
 Engine frame rate: 60 FPS, live up to 240
 Glyphs: keyboard, on copies in /home/zongzi/.local/share/spartanport/out/glyphs; game files untouched
-Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-203356
+Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-210418
 CPU: missing MOVBE, F16C, BMI1, LZCNT
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_UI.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_UI.WAD
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_PERM.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_PERM.WAD
@@ -37,21 +37,21 @@ GPU [Render.Vulkan] <Warning> vk_instance.cpp:932 CollectImageFormatInfo: Surfac
 Swapchain: VSync on (Fifo)
 GPU [Render.Vulkan] <Warning> buffer.cpp:76 operator(): Stream memory selection: SPARTAN_STREAM_MEMORY='xmem' -> xmem
 GPU: memory tracking with userfaultfd write-protection
-GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=131072 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
-GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=64 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU [Render.Vulkan] <Warning> buffer.cpp:583 Buffer: Stream buffer allocated: placement=xmem size=131072 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU [Render.Vulkan] <Warning> buffer.cpp:583 Buffer: Stream buffer allocated: placement=xmem size=64 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 GPU [Render.Vulkan] <Warning> buffer_cache.cpp:110 BufferCache: BufferCache sparse backing selected device-local memory: memory_type=0 heap=0 heap_size=3840 MiB flags=0x1
 GPU: deferred image readback enabled (64 copies, 64 MiB pending limit); CPU reads use the previous frame's copy
 GPU: draw preparation workers: 4 (+1 scanner, 8 hardware threads)
 Object motion: off (enable in menu or SPARTAN_OBJECT_MOTION=1)
 GPU profile: on (timestamp period 37.04 ns)
-GPU [Render.Vulkan] <Warning> buffer.cpp:495 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
+GPU [Render.Vulkan] <Warning> buffer.cpp:583 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 Overlay: menu ready (Insert or R3+L2)
 Pipeline startup: on demand, no bulk warm-up (584 saved programs)
 GPU: window and Vulkan presenter ready; SDK 0x02000071, 327 HLE symbols
 VideoOut: vblank 240 Hz, frame limit 60 FPS
 Patches: 7 writes, 33 bytes applied, 0 pointers rebased
 Red orbs: live multiplier ready (3 validated gain paths, 0.1x to 100x)
-Disk shaders: prefetch read 584 programs (17.6 MB) in 27 ms
+Disk shaders: prefetch read 584 programs (17.6 MB) in 21 ms
 Cheats: health ready (live toggle, initially disabled unless saved)
 Cheats: magic ready (live toggle, initially disabled unless saved)
 Cheats: item meter ready (live toggle, initially disabled unless saved)
@@ -96,8 +96,8 @@ Runtime: guest thread 'SaveDataDialogJobThread' created (stack=65536, prio=700)
 Runtime: system module 0xa4 loaded (host implementation)
 Runtime: guest thread 'LoadUnlocksPrefs' created (stack=65536, prio=700)
 Runtime: UserService initialized (user 1 logged in)
-Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
+Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: mapped direct memory 0x10b0000000, size=2569011200, prot=0x33
 Runtime: direct allocation offset=0x149200000, size=134217728 bytes, type=0
 Runtime: mapped direct memory 0x1149200000, size=134217728, prot=0x33
@@ -1377,9 +1377,9 @@ WAD_STATS: WAD R_I_Light            ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_I_Light0           fSize  10185376 bytes   9.7 mb
 Runtime: system module 0xad loaded (host implementation)
 Runtime: guest thread 'TrophyUtil::TrophyUnlock' created (stack=1048576, prio=700)
-GPU profile: 16.57 ms/frame over 293 frames, 6 labels
-  16.397 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.174 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+GPU profile: 16.87 ms/frame over 281 frames, 6 labels
+  16.692 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.172 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
    0.001 ms/frame   0.0/frame  image upload R8G8B8A8Srgb 1920x1080
    0.001 ms/frame   0.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs 672262b76bb7e335 ps 672262b7f40b5c3d
    0.000 ms/frame   0.0/frame  image upload Bc1RgbaUnormBlock 1920x1080
@@ -1394,37 +1394,37 @@ Partial height views: 0 in 5 s
 Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
 Readback byte rule: 0 CPU writes went on without waiting
 Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Frame stats: 60.3 FPS, worst frame 31.7 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.7 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 3 pending draws; 302 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 140.24 us/draw, 3 draws/frame, idle 6.8%; blocked: recorder 0.1%, host copies 0.2% (1/frame), copy threads 0.1%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
-Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.6 ms; pools retained 0, reused 0
-Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.031 ms, semaphore wait 0.039 ms, max wait 0.001 ms
-Wait profile: buffer.cpp:634; 4 calls, CPU submit 0.000 ms, semaphore wait 0.000 ms, max wait 0.000 ms
-CPU profile: TextureCache::ProcessDownloadImages; 604 calls, total 15.108 ms, max 2.105 ms
-CPU profile: TextureCache::RefreshImage; 5 calls, total 2.430 ms, max 2.151 ms
-CPU profile: BufferCache::ObtainBuffer; 598 calls, total 0.894 ms, max 0.007 ms
 Disk shaders: 4 programs, 5 permutations read (0.1 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
-CPU profile: TextureCache::FindImage; 319 calls, total 0.480 ms, max 0.087 ms
-CPU profile: TextureCache::RegisterImage; 5 calls, total 0.078 ms, max 0.046 ms
-CPU profile: BufferCache::ObtainBufferForImage; 5 calls, total 0.071 ms, max 0.031 ms
-CPU profile: TextureCache::ResolveReadbacks; 608 calls, total 0.045 ms, max 0.000 ms
-Frame pacing: median 16.67 ms, stddev 1.90 ms, p99 16.96 ms, 2 frames over 1.5x median
+Frame stats: 60.2 FPS, worst frame 33.6 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 51.3 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 12 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 184.93 us/draw, 3 draws/frame, idle 10.4%; blocked: recorder 0.3%, host copies 0.3% (1/frame), copy threads 0.1%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 300 calls, CPU submit 0.020 ms, semaphore wait 1.075 ms, max wait 1.049 ms
+Wait profile: buffer.cpp:722; 4 calls, CPU submit 0.000 ms, semaphore wait 0.000 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 602 calls, total 14.026 ms, max 3.014 ms
+CPU profile: TextureCache::RefreshImage; 5 calls, total 9.075 ms, max 6.000 ms
+CPU profile: TextureCache::FindImage; 316 calls, total 0.778 ms, max 0.325 ms
+CPU profile: BufferCache::ObtainBuffer; 594 calls, total 0.439 ms, max 0.006 ms
+CPU profile: TextureCache::RegisterImage; 5 calls, total 0.072 ms, max 0.042 ms
+CPU profile: BufferCache::ObtainBufferForImage; 5 calls, total 0.065 ms, max 0.024 ms
+CPU profile: TextureCache::ResolveReadbacks; 604 calls, total 0.021 ms, max 0.000 ms
+Frame pacing: median 16.66 ms, stddev 2.13 ms, p99 16.81 ms, 3 frames over 1.5x median
 Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
-GPU profile: 16.67 ms/frame over 300 frames, 2 labels
-  16.484 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.181 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+GPU profile: 16.72 ms/frame over 299 frames, 2 labels
+  16.536 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.186 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
 Image creates: 0 in 5 s
 Partial height views: 0 in 5 s
 Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
 Readback byte rule: 0 CPU writes went on without waiting
 Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Frame stats: 60.0 FPS, worst frame 16.9 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 301 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 92.60 us/draw, 3 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 0.2% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Frame stats: 59.8 FPS, worst frame 33.5 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 0.0 ms, sync wait 0.0 ms, snapshots 0.0 ms, GPU capture wait 0.0 ms, 0 pending draws; 299 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 88.81 us/draw, 3 draws/frame, idle 0.0%; blocked: recorder 0.0%, host copies 0.2% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
 Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.0 ms; pools retained 0, reused 0
-Wait profile: vk_presenter.cpp:704; 301 calls, CPU submit 0.017 ms, semaphore wait 0.020 ms, max wait 0.000 ms
-CPU profile: TextureCache::ProcessDownloadImages; 602 calls, total 9.760 ms, max 0.071 ms
-CPU profile: BufferCache::ObtainBuffer; 602 calls, total 0.438 ms, max 0.008 ms
-CPU profile: TextureCache::FindImage; 301 calls, total 0.302 ms, max 0.009 ms
-CPU profile: TextureCache::ResolveReadbacks; 602 calls, total 0.022 ms, max 0.000 ms
-Frame pacing: median 16.66 ms, stddev 0.04 ms, p99 16.76 ms, 0 frames over 1.5x median
-Draw preparation: 2038 prepared pipelines used, 10 not (4 workers, 0 scanner rebases)
+Wait profile: vk_presenter.cpp:704; 299 calls, CPU submit 0.017 ms, semaphore wait 0.023 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 598 calls, total 10.666 ms, max 0.055 ms
+CPU profile: BufferCache::ObtainBuffer; 596 calls, total 0.439 ms, max 0.008 ms
+CPU profile: TextureCache::FindImage; 299 calls, total 0.338 ms, max 0.019 ms
+CPU profile: TextureCache::ResolveReadbacks; 596 calls, total 0.026 ms, max 0.006 ms
+Frame pacing: median 16.67 ms, stddev 0.97 ms, p99 16.77 ms, 1 frames over 1.5x median
+Draw preparation: 2031 prepared pipelines used, 17 not (4 workers, 0 scanner rebases)
 Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
 Runtime: save data 'USERDATA' mounted at /savedata0 (existing)
 Runtime: semaphore id=1, attr=1, initial=0, max=1024
@@ -1440,28 +1440,29 @@ Partial height views: 0 in 5 s
 Readback profile: queued 0, completed 0, demand/budget waits 0, canceled 0, pending 0.00 MiB, peak 0.00 MiB
 Readback byte rule: 0 CPU writes went on without waiting
 Readback exact waits: 0 image uploads/frees skipped a copy on a shared page
-Stall: 3027.8 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.1 ms, host copies 0.0 ms; 0 compiles 0.0 ms; GC 0.0 ms
+Stall: 3009.8 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 0.0 ms; 0 compiles 0.0 ms; GC 0.0 ms
        fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
-       GPU thread on CPU 1.7 ms; 1 images registered, 2.4 MB image uploads, 0.0 MB buffer uploads
-       15 draws, 0 dispatches, 6 submissions; GPU thread user 1.3 ms, kernel 0.2 ms, 1 preempted, 17 waits
-       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 0.3, staging 0.0, waiting for host copies 0.0
-       GPU thread page faults 21 (process 363415), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
-Frame stats: 36.8 FPS, worst frame 3027.8 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 3.2 ms, sync wait 0.0 ms, snapshots 0.2 ms, GPU capture wait 0.0 ms, 14 pending draws; 286 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 101.62 us/draw, 2 draws/frame, idle 38.9%; blocked: recorder 0.0%, host copies 0.1% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
-Compiler stats: capture queue 0, compile queue 0; queue waits: capture 0.0 ms, compile 0.3 ms; pools retained 0, reused 0
-Wait profile: vk_presenter.cpp:704; 286 calls, CPU submit 0.019 ms, semaphore wait 0.019 ms, max wait 0.000 ms
-CPU profile: TextureCache::ProcessDownloadImages; 582 calls, total 9.300 ms, max 0.331 ms
-CPU profile: BufferCache::ObtainBuffer; 403 calls, total 0.338 ms, max 0.034 ms
-CPU profile: TextureCache::FindImage; 287 calls, total 0.324 ms, max 0.097 ms
-CPU profile: TextureCache::RefreshImage; 1 calls, total 0.267 ms, max 0.267 ms
-CPU profile: TextureCache::RegisterImage; 1 calls, total 0.054 ms, max 0.054 ms
-CPU profile: TextureCache::ResolveReadbacks; 405 calls, total 0.015 ms, max 0.000 ms
-CPU profile: BufferCache::ObtainBufferForImage; 1 calls, total 0.010 ms, max 0.010 ms
-Frame pacing: median 16.67 ms, stddev 177.74 ms, p99 16.82 ms, 1 frames over 1.5x median
-GPU profile: 16.67 ms/frame over 292 frames, 2 labels
-  16.504 ms/frame   2.0/frame  (between submissions: GPU idle)
-   0.162 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
+       GPU thread on CPU 4.5 ms; 1 images registered, 2.4 MB image uploads, 0.0 MB buffer uploads
+       15 draws, 0 dispatches, 6 submissions; GPU thread user 1.6 ms, kernel 0.0 ms, 2 preempted, 50 waits
+       ms in: resident 0.0, protect 0.0, image create 0.0, image refresh 4.9, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 80 (process 365581), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Frame stats: 36.6 FPS, worst frame 3009.8 ms (vblank 240 Hz); 0 shader/pipeline compiles, 0.0 ms; async: capture 0.0 ms, workers 13.2 ms, sync wait 0.0 ms, snapshots 0.2 ms, GPU capture wait 0.0 ms, 14 pending draws; 283 recorder syncs; 0 write faults/s, 0 hot pages; GPU thread 103.56 us/draw, 2 draws/frame, idle 38.9%; blocked: recorder 0.0%, host copies 0.1% (1/frame), copy threads 0.0%, GPU ticks 0.0%; reduced-size draws 0/frame of 0 in the scene
+Compiler stats: capture queue 0, compile queue 7; queue waits: capture 0.0 ms, compile 9.2 ms; pools retained 0, reused 0
+Wait profile: vk_presenter.cpp:704; 283 calls, CPU submit 0.015 ms, semaphore wait 0.021 ms, max wait 0.000 ms
+CPU profile: TextureCache::ProcessDownloadImages; 576 calls, total 8.034 ms, max 0.051 ms
+CPU profile: TextureCache::RefreshImage; 1 calls, total 4.863 ms, max 4.863 ms
+CPU profile: TextureCache::FindImage; 284 calls, total 0.373 ms, max 0.100 ms
+CPU profile: BufferCache::ObtainBuffer; 401 calls, total 0.333 ms, max 0.007 ms
+CPU profile: TextureCache::RegisterImage; 1 calls, total 0.057 ms, max 0.057 ms
+CPU profile: TextureCache::ResolveReadbacks; 403 calls, total 0.014 ms, max 0.000 ms
+CPU profile: BufferCache::ObtainBufferForImage; 1 calls, total 0.009 ms, max 0.009 ms
+Frame pacing: median 16.67 ms, stddev 177.61 ms, p99 16.96 ms, 2 frames over 1.5x median
+GPU profile: 16.72 ms/frame over 295 frames, 2 labels
+  16.564 ms/frame   2.0/frame  (between submissions: GPU idle)
+   0.158 ms/frame   1.0/frame  pass 1920x1080 [R8G8B8A8Srgb ] depth - vs ccdebd802401e5ac ps ccdebd80d1b8f55c
 Runtime: trophies: 35 in trophy00.trp, 0 already unlocked
-Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGCREDITS.XVAG [84070002]
+Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGCREDITS.XVAG [84020002]
+GPU [Render] <Warning> liverpool.cpp:932 operator(): Unimplemented IT_SET_PREDICATION
 Runtime: system module 0x8e loaded (host implementation)
 initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
 Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
@@ -1608,9 +1609,42 @@ Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
 initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
 allocate a frame buffer #23 done ... @0x1156e00000
 Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
-GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
-GPU [Debug] <Critical> buffer.cpp:408 Create: Assertion Failed!
-xmem: host memory import allocation failed with ErrorInvalidExternalHandle
+Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
+Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
+subtitle = 3293 40 140
+subtitle = 1 322 430
+subtitle = 2 435 537
+subtitle = 3 545 683
+subtitle = 4 688 778
+subtitle = 5 785 880
+subtitle = 6 901 988
+subtitle = 7 998 1077
+subtitle = 8 1085 1236
+subtitle = 9 1241 1326
+Draw preparation: 511 prepared pipelines used, 513 not (4 workers, 0 scanner rebases)
+GPU [Render.Vulkan] <Warning> buffer.cpp:183 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
+GPU [Render.Vulkan] <Warning> buffer.cpp:247 XmemRegisterGuestAlias: xmem: RADV Guest page alias registered at 0x1100000000+0x40000000
+GPU [Render.Vulkan] <Warning> buffer.cpp:557 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
+radv/amdgpu: unified memory on the card: 1 ranges written, 0 already there, 0 unmaps left as they were, 0 maps not shown, 0 of them shown when read
+Stall: 316.7 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 2.5 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
+       GPU thread on CPU 230.2 ms; 6 images registered, 7.6 MB image uploads, 0.0 MB buffer uploads
+       226 draws, 0 dispatches, 24 submissions; GPU thread user 1.7 ms, kernel 0.2 ms, 2 preempted, 5 waits
+       ms in: resident 0.0, protect 0.0, image create 0.1, image refresh 2.0, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 15 (process 283194), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+Draw pipe: 816 draws/s pipelined, 199 drains/s that waited, stage A waited 6.1%, stage B busy 8.4%
+  drains by reason/s: WaitRegMem=21 (0.3%) rasterizer=178 (5.8%)
+  stage A waits over 0.5%: OnSubmit:1487 5.8%
+Texture helper: 0 binds in parallel, 0 partly, 1024 serial; per fork 0 cycles helper task, 0 cycles GPU thread wait
+Stall: 46.9 ms frame; waits: readback 0.0 ms, GPU ticks 0.0 ms, recorder 0.0 ms, host copies 6.8 ms; 0 compiles 0.0 ms; GC 0.0 ms
+       fault handlers: 0 read faults 0.0 ms, write faults 0.0 ms
+       GPU thread on CPU 40.7 ms; 89 images registered, 66.8 MB image uploads, 0.0 MB buffer uploads
+       453 draws, 1 dispatches, 54 submissions; GPU thread user 94.8 ms, kernel 136.3 ms, 3 preempted, 3 waits
+       ms in: resident 0.0, protect 0.0, image create 1.2, image refresh 17.8, staging 0.0, waiting for host copies 0.0
+       GPU thread page faults 90 (process 1902), protection faults 0; protect calls 0 (0 pages), of which write-revoking 0 (0 pages)
+radv/amdgpu: The CS has been rejected, see dmesg for more information (-14).
+GPU [Debug] <Critical> vk_scheduler.cpp:502 SubmitExecution: Assertion Failed!
+Device lost during submit
 STOP: GPU library assertion failed (see GPU log above)
 
 — 游戏已退出（代码 23）—
