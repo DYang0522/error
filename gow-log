@@ -12,7 +12,7 @@ Patches: CUSA01740 01.02, eboot.bin sha256 6e72330e9092e5164049b865e5568f2d45090
 Patches: CUSA01740; 7 writes from ['Bug Fix - Texture Corruption Fix', 'Skip Any Video With X Button', 'Bug Fix - Startup Black Screen', 'Engine Floor - 25 FPS', 'Frame Rate Patch - 240 FPS']
 Engine frame rate: 60 FPS, live up to 240
 Glyphs: keyboard, on copies in /home/zongzi/.local/share/spartanport/out/glyphs; game files untouched
-Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-193935
+Saves backed up to /home/zongzi/.local/share/spartanport/user/savedata_backups/20261203-195327
 CPU: missing MOVBE, F16C, BMI1, LZCNT
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_UI.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_UI.WAD
 Runtime: mount /app0/EXEC/WAD/PS4_LE/R_PERM.WAD -> /home/zongzi/.local/share/spartanport/out/glyphs/R_PERM.WAD
@@ -45,13 +45,10 @@ GPU: draw preparation workers: 4 (+1 scanner, 8 hardware threads)
 Object motion: off (enable in menu or SPARTAN_OBJECT_MOTION=1)
 GPU [Render.Vulkan] <Warning> buffer.cpp:484 Buffer: Stream buffer allocated: placement=xmem size=32768 KiB memory_type=2 heap=1 heap_size=7721 MiB flags=0x6 mapped=yes coherent=yes
 Overlay: menu ready (Insert or R3+L2)
-GPU [Render] <Warning> vk_pipeline_serialization.cpp:1045 CheckCacheProfile: Pipeline cache isn't compatible with current system: rebuilding it
-GPU [Render] <Warning> cache_storage.cpp:326 Clear: Pipeline cache cleared (3912 files): it is rebuilt for this build
-GPU [Render] <Warning> cache_storage.cpp:326 Clear: Pipeline cache cleared (0 files): it is rebuilt for this build
-Pipeline startup: shader store rebuilt for on-demand reads
-Pipeline startup: on demand, no bulk warm-up (0 saved programs)
+Pipeline startup: on demand, no bulk warm-up (108 saved programs)
 GPU: window and Vulkan presenter ready; SDK 0x02000071, 327 HLE symbols
 VideoOut: vblank 240 Hz, frame limit 60 FPS
+Disk shaders: prefetch read 108 programs (2.7 MB) in 4 ms
 Patches: 7 writes, 33 bytes applied, 0 pointers rebased
 Red orbs: live multiplier ready (3 validated gain paths, 0.1x to 100x)
 Cheats: health ready (live toggle, initially disabled unless saved)
@@ -97,11 +94,11 @@ Runtime: system module 0xa0 loaded (host implementation)
 Runtime: guest thread 'SaveDataDialogJobThread' created (stack=65536, prio=700)
 Runtime: system module 0xa4 loaded (host implementation)
 Runtime: guest thread 'LoadUnlocksPrefs' created (stack=65536, prio=700)
-Runtime: UserService initialized (user 1 logged in)
 Runtime: direct allocation offset=0xb0000000, size=2569011200 bytes, type=3
-Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
+Runtime: UserService initialized (user 1 logged in)
 Runtime: mapped direct memory 0x10b0000000, size=2569011200, prot=0x33
 Runtime: direct allocation offset=0x149200000, size=134217728 bytes, type=0
+Runtime: save data 'USERDATA' mounted at /savedata0 (existing, read-only)
 Runtime: mapped direct memory 0x1149200000, size=134217728, prot=0x33
 Runtime: guest thread 'eop_thread' created (stack=1048576, prio=700)
 Runtime: SystemService: splash screen hidden
@@ -1379,7 +1376,7 @@ WAD_STATS: WAD R_I_Light            ax8   100663296 bytes  96.0 mb
 WAD_STATS: WAD R_I_Light0           fSize  10185376 bytes   9.7 mb
 Runtime: system module 0xad loaded (host implementation)
 Runtime: guest thread 'TrophyUtil::TrophyUnlock' created (stack=1048576, prio=700)
-Disk shaders: 0 programs, 0 permutations read (0.0 ms GPU thread); 0 used, 4 compiled; pipeline keys 2 written, 0 already saved
+Disk shaders: 4 programs, 5 permutations read (0.1 ms GPU thread); 4 used, 0 compiled; pipeline keys 0 written, 2 already saved
 Runtime: save data 'USERDATA' mounted at /savedata0 (existing)
 Runtime: semaphore id=1, attr=1, initial=0, max=1024
 Runtime: guest thread 'WorkerThread0' created (stack=262144, prio=767)
@@ -1551,9 +1548,378 @@ subtitle = 7 998 1077
 subtitle = 8 1085 1236
 subtitle = 9 1241 1326
 GPU [Render.Vulkan] <Warning> buffer.cpp:181 operator(): xmem: RADV unified-memory address space declared [0x1000000000, 0xfc00000000)
-GPU [Debug] <Critical> buffer.cpp:397 Create: Assertion Failed!
-xmem: host memory import allocation failed with ErrorInvalidExternalHandle
-STOP: GPU library assertion failed (see GPU log above)
-
-— 游戏已退出（代码 23）—
-
+GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1100000000 size=1024 MiB memory_type=5
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 29 compiled; pipeline keys 60 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 63 compiled; pipeline keys 80 written, 20 already saved
+WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
+WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
+Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/OPENINGINT.XVAG [84090003]
+initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#0 done ... size:4194304 offset:5656018944
+Runtime: mapped direct memory 0x1151200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#0 done ... @0x1151200000
+allocate a frame buffer #0 done ... @0x1151200000
+initialize> before sceKernelAllocateDirectMemory#1 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#1 done ... size:4194304 offset:5660213248
+Runtime: mapped direct memory 0x1151600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#1 done ... @0x1151600000
+allocate a frame buffer #1 done ... @0x1151600000
+initialize> before sceKernelAllocateDirectMemory#2 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#2 done ... size:4194304 offset:5664407552
+Runtime: mapped direct memory 0x1151a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#2 done ... @0x1151a00000
+allocate a frame buffer #2 done ... @0x1151a00000
+initialize> before sceKernelAllocateDirectMemory#3 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#3 done ... size:4194304 offset:5668601856
+Runtime: mapped direct memory 0x1151e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#3 done ... @0x1151e00000
+allocate a frame buffer #3 done ... @0x1151e00000
+initialize> before sceKernelAllocateDirectMemory#4 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#4 done ... size:4194304 offset:5672796160
+Runtime: mapped direct memory 0x1152200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#4 done ... @0x1152200000
+allocate a frame buffer #4 done ... @0x1152200000
+initialize> before sceKernelAllocateDirectMemory#5 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#5 done ... size:4194304 offset:5676990464
+Runtime: mapped direct memory 0x1152600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#5 done ... @0x1152600000
+allocate a frame buffer #5 done ... @0x1152600000
+initialize> before sceKernelAllocateDirectMemory#6 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#6 done ... size:4194304 offset:5681184768
+Runtime: mapped direct memory 0x1152a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#6 done ... @0x1152a00000
+allocate a frame buffer #6 done ... @0x1152a00000
+initialize> before sceKernelAllocateDirectMemory#7 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#7 done ... size:4194304 offset:5685379072
+Runtime: mapped direct memory 0x1152e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#7 done ... @0x1152e00000
+allocate a frame buffer #7 done ... @0x1152e00000
+initialize> before sceKernelAllocateDirectMemory#8 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#8 done ... size:4194304 offset:5689573376
+Runtime: mapped direct memory 0x1153200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#8 done ... @0x1153200000
+allocate a frame buffer #8 done ... @0x1153200000
+initialize> before sceKernelAllocateDirectMemory#9 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#9 done ... size:4194304 offset:5693767680
+Runtime: mapped direct memory 0x1153600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#9 done ... @0x1153600000
+allocate a frame buffer #9 done ... @0x1153600000
+initialize> before sceKernelAllocateDirectMemory#10 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#10 done ... size:4194304 offset:5697961984
+Runtime: mapped direct memory 0x1153a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#10 done ... @0x1153a00000
+allocate a frame buffer #10 done ... @0x1153a00000
+initialize> before sceKernelAllocateDirectMemory#11 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#11 done ... size:4194304 offset:5702156288
+Runtime: mapped direct memory 0x1153e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#11 done ... @0x1153e00000
+allocate a frame buffer #11 done ... @0x1153e00000
+initialize> before sceKernelAllocateDirectMemory#12 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#12 done ... size:4194304 offset:5706350592
+Runtime: mapped direct memory 0x1154200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#12 done ... @0x1154200000
+allocate a frame buffer #12 done ... @0x1154200000
+initialize> before sceKernelAllocateDirectMemory#13 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#13 done ... size:4194304 offset:5710544896
+Runtime: mapped direct memory 0x1154600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#13 done ... @0x1154600000
+allocate a frame buffer #13 done ... @0x1154600000
+initialize> before sceKernelAllocateDirectMemory#14 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#14 done ... size:4194304 offset:5714739200
+Runtime: mapped direct memory 0x1154a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#14 done ... @0x1154a00000
+allocate a frame buffer #14 done ... @0x1154a00000
+initialize> before sceKernelAllocateDirectMemory#15 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#15 done ... size:4194304 offset:5718933504
+Runtime: mapped direct memory 0x1154e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#15 done ... @0x1154e00000
+allocate a frame buffer #15 done ... @0x1154e00000
+initialize> before sceKernelAllocateDirectMemory#16 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#16 done ... size:4194304 offset:5723127808
+Runtime: mapped direct memory 0x1155200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#16 done ... @0x1155200000
+allocate a frame buffer #16 done ... @0x1155200000
+initialize> before sceKernelAllocateDirectMemory#17 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#17 done ... size:4194304 offset:5727322112
+Runtime: mapped direct memory 0x1155600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#17 done ... @0x1155600000
+allocate a frame buffer #17 done ... @0x1155600000
+initialize> before sceKernelAllocateDirectMemory#18 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#18 done ... size:4194304 offset:5731516416
+Runtime: mapped direct memory 0x1155a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#18 done ... @0x1155a00000
+allocate a frame buffer #18 done ... @0x1155a00000
+initialize> before sceKernelAllocateDirectMemory#19 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#19 done ... size:4194304 offset:5735710720
+Runtime: mapped direct memory 0x1155e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#19 done ... @0x1155e00000
+allocate a frame buffer #19 done ... @0x1155e00000
+initialize> before sceKernelAllocateDirectMemory#20 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#20 done ... size:4194304 offset:5739905024
+Runtime: mapped direct memory 0x1156200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#20 done ... @0x1156200000
+allocate a frame buffer #20 done ... @0x1156200000
+initialize> before sceKernelAllocateDirectMemory#21 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#21 done ... size:4194304 offset:5744099328
+Runtime: mapped direct memory 0x1156600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#21 done ... @0x1156600000
+allocate a frame buffer #21 done ... @0x1156600000
+initialize> before sceKernelAllocateDirectMemory#22 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#22 done ... size:4194304 offset:5748293632
+Runtime: mapped direct memory 0x1156a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#22 done ... @0x1156a00000
+allocate a frame buffer #22 done ... @0x1156a00000
+initialize> before sceKernelAllocateDirectMemory#23 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#23 done ... size:4194304 offset:5752487936
+Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
+allocate a frame buffer #23 done ... @0x1156e00000
+Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
+Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
+Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
+subtitle = 18 151 309
+subtitle = 20 350 591
+subtitle = 21 614 729
+subtitle = 22 747 839
+subtitle = 23 865 1157
+subtitle = 24 1164 1459
+subtitle = 25 1489 1676
+subtitle = 1368 1896 2065
+subtitle = 26 2068 2227
+subtitle = 27 2342 2373
+subtitle = 1369 2396 2534
+subtitle = 1370 2565 2618
+subtitle = 1371 2644 2711
+subtitle = 1372 2736 2839
+subtitle = 1373 2856 2903
+subtitle = 1374 2913 2967
+WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
+WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
+WAD_STATS: WAD Pos050               alloc  48234496 bytes  46.0 mb
+WAD_STATS: WAD Pos050               ax8   385875968 bytes 368.0 mb
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 77 compiled; pipeline keys 87 written, 20 already saved
+WAD_STATS: WAD Pos050               fSize 341946576 bytes 326.1 mb
+WAD_STATS: WAD R_Grunt03            alloc   5242880 bytes   5.0 mb
+WAD_STATS: WAD R_Grunt03            ax8    41943040 bytes  40.0 mb
+WAD_STATS: WAD R_Grunt03            alloc   5242880 bytes   5.0 mb
+WAD_STATS: WAD R_Grunt03            ax8    41943040 bytes  40.0 mb
+WAD_STATS: WAD R_Grunt03            alloc   5242880 bytes   5.0 mb
+WAD_STATS: WAD R_Grunt03            ax8    41943040 bytes  40.0 mb
+WAD_STATS: WAD R_Grunt03            fSize  19826832 bytes  18.9 mb
+WAD_STATS: WAD R_PosHorse00         alloc  12582912 bytes  12.0 mb
+WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
+WAD_STATS: WAD R_PosHorse00         alloc  12582912 bytes  12.0 mb
+WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
+WAD_STATS: WAD R_PosHorse00         alloc  12582912 bytes  12.0 mb
+WAD_STATS: WAD R_PosHorse00         ax8   100663296 bytes  96.0 mb
+WAD_STATS: WAD R_PosHorse00         fSize  74816432 bytes  71.4 mb
+WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
+WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
+int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
+Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
+Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
+GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1040000000 size=1024 MiB memory_type=5
+WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
+WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
+WAD_STATS: WAD PosSkyBox_050        alloc   2097152 bytes   2.0 mb
+WAD_STATS: WAD PosSkyBox_050        ax8    16777216 bytes  16.0 mb
+WAD_STATS: WAD PosSkyBox_050        fSize   5467168 bytes   5.2 mb
+WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
+WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
+WAD_STATS: WAD R_SoulCerberus00     alloc   2097152 bytes   2.0 mb
+WAD_STATS: WAD R_SoulCerberus00     ax8    16777216 bytes  16.0 mb
+WAD_STATS: WAD R_SoulCerberus00     fSize   6514928 bytes   6.2 mb
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 297 compiled; pipeline keys 197 written, 20 already saved
+Starting video stream /app0/EXEC/SOUNDS/STREAMS_PS4/CINEMATICS/PSDNINT.XVAG [840e0004]
+Runtime: open(/app0/EXEC/CINEMATICS/PSDNINT.TXT) -> not found
+initialize> before sceKernelAllocateDirectMemory#0 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#0 done ... size:4194304 offset:5656018944
+Runtime: mapped direct memory 0x1151200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#0 done ... @0x1151200000
+allocate a frame buffer #0 done ... @0x1151200000
+initialize> before sceKernelAllocateDirectMemory#1 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#1 done ... size:4194304 offset:5660213248
+Runtime: mapped direct memory 0x1151600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#1 done ... @0x1151600000
+allocate a frame buffer #1 done ... @0x1151600000
+initialize> before sceKernelAllocateDirectMemory#2 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#2 done ... size:4194304 offset:5664407552
+Runtime: mapped direct memory 0x1151a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#2 done ... @0x1151a00000
+allocate a frame buffer #2 done ... @0x1151a00000
+initialize> before sceKernelAllocateDirectMemory#3 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x151e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#3 done ... size:4194304 offset:5668601856
+Runtime: mapped direct memory 0x1151e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#3 done ... @0x1151e00000
+allocate a frame buffer #3 done ... @0x1151e00000
+initialize> before sceKernelAllocateDirectMemory#4 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#4 done ... size:4194304 offset:5672796160
+Runtime: mapped direct memory 0x1152200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#4 done ... @0x1152200000
+allocate a frame buffer #4 done ... @0x1152200000
+initialize> before sceKernelAllocateDirectMemory#5 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#5 done ... size:4194304 offset:5676990464
+Runtime: mapped direct memory 0x1152600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#5 done ... @0x1152600000
+allocate a frame buffer #5 done ... @0x1152600000
+initialize> before sceKernelAllocateDirectMemory#6 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#6 done ... size:4194304 offset:5681184768
+Runtime: mapped direct memory 0x1152a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#6 done ... @0x1152a00000
+allocate a frame buffer #6 done ... @0x1152a00000
+initialize> before sceKernelAllocateDirectMemory#7 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x152e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#7 done ... size:4194304 offset:5685379072
+Runtime: mapped direct memory 0x1152e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#7 done ... @0x1152e00000
+allocate a frame buffer #7 done ... @0x1152e00000
+initialize> before sceKernelAllocateDirectMemory#8 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#8 done ... size:4194304 offset:5689573376
+Runtime: mapped direct memory 0x1153200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#8 done ... @0x1153200000
+allocate a frame buffer #8 done ... @0x1153200000
+initialize> before sceKernelAllocateDirectMemory#9 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#9 done ... size:4194304 offset:5693767680
+Runtime: mapped direct memory 0x1153600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#9 done ... @0x1153600000
+allocate a frame buffer #9 done ... @0x1153600000
+initialize> before sceKernelAllocateDirectMemory#10 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#10 done ... size:4194304 offset:5697961984
+Runtime: mapped direct memory 0x1153a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#10 done ... @0x1153a00000
+allocate a frame buffer #10 done ... @0x1153a00000
+initialize> before sceKernelAllocateDirectMemory#11 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x153e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#11 done ... size:4194304 offset:5702156288
+Runtime: mapped direct memory 0x1153e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#11 done ... @0x1153e00000
+allocate a frame buffer #11 done ... @0x1153e00000
+initialize> before sceKernelAllocateDirectMemory#12 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#12 done ... size:4194304 offset:5706350592
+Runtime: mapped direct memory 0x1154200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#12 done ... @0x1154200000
+allocate a frame buffer #12 done ... @0x1154200000
+initialize> before sceKernelAllocateDirectMemory#13 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#13 done ... size:4194304 offset:5710544896
+Runtime: mapped direct memory 0x1154600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#13 done ... @0x1154600000
+allocate a frame buffer #13 done ... @0x1154600000
+initialize> before sceKernelAllocateDirectMemory#14 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#14 done ... size:4194304 offset:5714739200
+Runtime: mapped direct memory 0x1154a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#14 done ... @0x1154a00000
+allocate a frame buffer #14 done ... @0x1154a00000
+initialize> before sceKernelAllocateDirectMemory#15 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x154e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#15 done ... size:4194304 offset:5718933504
+Runtime: mapped direct memory 0x1154e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#15 done ... @0x1154e00000
+allocate a frame buffer #15 done ... @0x1154e00000
+initialize> before sceKernelAllocateDirectMemory#16 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#16 done ... size:4194304 offset:5723127808
+Runtime: mapped direct memory 0x1155200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#16 done ... @0x1155200000
+allocate a frame buffer #16 done ... @0x1155200000
+initialize> before sceKernelAllocateDirectMemory#17 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#17 done ... size:4194304 offset:5727322112
+Runtime: mapped direct memory 0x1155600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#17 done ... @0x1155600000
+allocate a frame buffer #17 done ... @0x1155600000
+initialize> before sceKernelAllocateDirectMemory#18 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#18 done ... size:4194304 offset:5731516416
+Runtime: mapped direct memory 0x1155a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#18 done ... @0x1155a00000
+allocate a frame buffer #18 done ... @0x1155a00000
+initialize> before sceKernelAllocateDirectMemory#19 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x155e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#19 done ... size:4194304 offset:5735710720
+Runtime: mapped direct memory 0x1155e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#19 done ... @0x1155e00000
+allocate a frame buffer #19 done ... @0x1155e00000
+initialize> before sceKernelAllocateDirectMemory#20 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156200000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#20 done ... size:4194304 offset:5739905024
+Runtime: mapped direct memory 0x1156200000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#20 done ... @0x1156200000
+allocate a frame buffer #20 done ... @0x1156200000
+initialize> before sceKernelAllocateDirectMemory#21 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156600000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#21 done ... size:4194304 offset:5744099328
+Runtime: mapped direct memory 0x1156600000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#21 done ... @0x1156600000
+allocate a frame buffer #21 done ... @0x1156600000
+initialize> before sceKernelAllocateDirectMemory#22 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156a00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#22 done ... size:4194304 offset:5748293632
+Runtime: mapped direct memory 0x1156a00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#22 done ... @0x1156a00000
+allocate a frame buffer #22 done ... @0x1156a00000
+initialize> before sceKernelAllocateDirectMemory#23 ... size:4194304 align:2097152
+Runtime: direct allocation offset=0x156e00000, size=4194304 bytes, type=3
+initialize> sceKernelAllocateDirectMemory#23 done ... size:4194304 offset:5752487936
+Runtime: mapped direct memory 0x1156e00000, size=4194304, prot=0x33
+initialize> sceKernelMapDirectMemory#23 done ... @0x1156e00000
+allocate a frame buffer #23 done ... @0x1156e00000
+Runtime: guest thread 'my_decode_thread' created (stack=262144, prio=700)
+Runtime: direct allocation offset=0x157200000, size=44040192 bytes, type=0
+Runtime: mapped direct memory 0x1157200000, size=44040192, prot=0x33
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 312 compiled; pipeline keys 205 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 314 compiled; pipeline keys 206 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 344 compiled; pipeline keys 227 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 354 compiled; pipeline keys 232 written, 20 already saved
+GPU [Render.Vulkan] <Warning> buffer.cpp:458 Buffer: xmem: BufferCache arena uses guest pages directly: addr=0x1000000000 size=1024 MiB memory_type=5
+int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
+Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
+Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 372 compiled; pipeline keys 241 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 381 compiled; pipeline keys 250 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 388 compiled; pipeline keys 254 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 411 compiled; pipeline keys 264 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 415 compiled; pipeline keys 266 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 432 compiled; pipeline keys 276 written, 20 already saved
+int SaveDataUtil::Start_AutoSaveHDD(const char *, UINT32, UINT32, const char *, const char *, const char *, const char *, char *, UINT32) - starting
+Runtime: guest thread 'AutoSaveHDD' created (stack=65536, prio=700)
+Runtime: save data 'AUTOSAVE' mounted at /savedata0 (existing)
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 438 compiled; pipeline keys 280 written, 20 already saved
+Disk shaders: 108 programs, 112 permutations read (4.1 ms GPU thread); 112 used, 454 compiled; pipeline keys 289 written, 20 already saved
+Pause menu: Exit to Desktop
